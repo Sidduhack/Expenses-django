@@ -55,7 +55,7 @@
     }).join("");
   }
 
-  const palette = ["#91b8ff", "#65d6ad", "#ff9eaa", "#c1a8ff", "#f3c477", "#78cbd7"];
+  const palette = ["#6faeff", "#63c4c2", "#8a9fe8", "#7dadd6", "#a0b7d0", "#6d8fc0"];
   const categoryTotals = new Map();
   records.forEach((item) => categoryTotals.set(item.category, (categoryTotals.get(item.category) || 0) + item.amount));
   const categories = Array.from(categoryTotals.entries()).sort((a, b) => b[1] - a[1]).slice(0, 6);
