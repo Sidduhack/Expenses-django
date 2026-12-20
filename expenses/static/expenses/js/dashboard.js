@@ -21,8 +21,7 @@
   const average = records.length ? total / records.length : 0;
 
   const setText = (selector, value) => {
-    const node = root.querySelector(selector);
-    if (node) node.textContent = value;
+    root.querySelectorAll(selector).forEach((node) => { node.textContent = value; });
   };
   setText("[data-total-expenses]", money(total));
   setText("[data-month-expenses]", money(monthTotal));
