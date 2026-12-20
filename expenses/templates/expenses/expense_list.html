@@ -21,26 +21,26 @@
             <h1>Your money, in focus.</h1>
             <p>A clear view of the expenses you've recorded.</p>
         </div>
-        <a class="dash-primary" href="/admin/expenses/expense/add/"><span aria-hidden="true">＋</span> Add expense</a>
+        <a glass class="dash-primary" href="/admin/expenses/expense/add/"><span aria-hidden="true">＋</span> Add expense</a>
     </section>
 
     <section class="dash-grid dash-metrics" aria-label="Expense summary">
-        <article class="dash-card metric-card metric-expense dash-reveal">
+        <article glass class="dash-card metric-card metric-expense dash-reveal">
             <div class="metric-top"><span>Total recorded expenses</span><span class="metric-icon" aria-hidden="true">↗</span></div>
             <strong class="metric-value" data-total-expenses>₹—</strong>
             <span class="metric-note">Across the expense records available here</span>
         </article>
-        <article class="dash-card metric-card metric-month dash-reveal">
+        <article glass class="dash-card metric-card metric-month dash-reveal">
             <div class="metric-top"><span>This month</span><span class="metric-icon" aria-hidden="true">◷</span></div>
             <strong class="metric-value" data-month-expenses>₹—</strong>
             <span class="metric-note" data-month-label>Current month</span>
         </article>
-        <article class="dash-card metric-card metric-count dash-reveal">
+        <article glass class="dash-card metric-card metric-count dash-reveal">
             <div class="metric-top"><span>Transactions</span><span class="metric-icon" aria-hidden="true">↔</span></div>
             <strong class="metric-value" data-record-count>{{ expenses|length }}</strong>
             <span class="metric-note">Recorded expense entries</span>
         </article>
-        <article class="dash-card metric-card metric-average dash-reveal">
+        <article glass class="dash-card metric-card metric-average dash-reveal">
             <div class="metric-top"><span>Average expense</span><span class="metric-icon" aria-hidden="true">∅</span></div>
             <strong class="metric-value" data-average-expense>₹—</strong>
             <span class="metric-note">Average per recorded entry</span>
@@ -48,7 +48,7 @@
     </section>
 
     <section class="dash-grid dash-main-grid" id="analytics">
-        <article class="dash-card dash-panel dash-reveal">
+        <article glass class="dash-card dash-panel dash-reveal">
             <div class="dash-panel-head">
                 <div>
                     <span class="dash-eyebrow">SPENDING TREND</span>
@@ -67,7 +67,7 @@
             <p class="chart-footnote">Only records loaded from your existing expense list are included. Months without entries show no spending.</p>
         </article>
 
-        <article class="dash-card dash-panel dash-reveal">
+        <article glass class="dash-card dash-panel dash-reveal">
             <div class="dash-panel-head">
                 <div>
                     <span class="dash-eyebrow">WHERE IT GOES</span>
@@ -86,7 +86,7 @@
         </article>
     </section>
 
-    <section class="dash-card dash-panel dash-transactions dash-reveal" id="transactions">
+    <section glass class="dash-card dash-panel dash-transactions dash-reveal" id="transactions">
         <div class="dash-panel-head">
             <div>
                 <span class="dash-eyebrow">YOUR MONEY MOVEMENT</span>
@@ -123,12 +123,12 @@
         <div class="transaction-empty">
             <strong style="display:block;margin-bottom:7px;color:#e8edf7">No expenses recorded yet</strong>
             Your expense entries will appear here after you add them.
-            <div style="margin-top:16px"><a class="dash-primary" href="/admin/expenses/expense/add/">＋ Add your first expense</a></div>
+            <div style="margin-top:16px"><a glass class="dash-primary" href="/admin/expenses/expense/add/">＋ Add your first expense</a></div>
         </div>
         {% endif %}
     </section>
 
-    <section class="dash-card dash-panel dash-reveal">
+    <section glass class="dash-card dash-panel dash-reveal">
         <div class="dash-panel-head">
             <div>
                 <span class="dash-eyebrow">PLANNING</span>
