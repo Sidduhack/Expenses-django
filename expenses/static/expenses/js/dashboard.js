@@ -87,18 +87,34 @@
   }
 
   const search = root.querySelector("[data-transaction-search]");
+  const categoryFilter = root.querySelector("[data-category-filter]");
   const rows = Array.from(root.querySelectorAll("[data-transaction-row]"));
   const count = root.querySelector("[data-visible-count]");
-  if (search) {
-    search.addEventListener("input", () => {
-      const query = search.value.trim().toLocaleLowerCase();
-      let visible = 0;
-      rows.forEach((row) => {
-        const match = row.textContent.toLocaleLowerCase().includes(query);
-        row.hidden = !match;
-        if (match) visible += 1;
-      });
-      if (count) count.textContent = visible + " transaction" + (visible === 1 ? "" : "s");
+
+  if (categoryFilter) {
+    const categories = Array.from(new Set(rows.map((row) => row.dataset.category || "Uncategorized")))
+      .sort((a, b) => a.localeCompare(b));
+    categories.forEach((category) => {
+      const option = document.createElement("option");
+      option.value = category;
+      option.textContent = category;
+      categoryFilter.appendChild(option);
     });
   }
+
+  const applyFilters = () => {
+    const query = search ? search.value.trim().toLocaleLowerCase() : "";
+    const category = categoryFilter ? categoryFilter.value : "";
+    let visible = 0;
+    rows.forEach((row) => {
+      const textMatch = row.textContent.toLocaleLowerCase().includes(query);
+      const categoryMatch = !category || row.dataset.category === category;
+      const match = textMatch && categoryMatch;
+      row.hidden = !match;
+      if (match) visible += 1;
+    });
+    if (count) count.textContent = visible + " transaction" + (visible === 1 ? "" : "s");
+  };
+  search?.addEventListener("input", applyFilters);
+  categoryFilter?.addEventListener("change", applyFilters);
 })();
