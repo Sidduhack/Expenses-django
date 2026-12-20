@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Django private data
+db.sqlite3
+db.sqlite3-journal
+.env
+.env.*
+!.env.example
+
+# Generated files
+staticfiles/
+media/
+
+# Local backups
+backups/
+*.backup
+*.save
+*.pre-*
+
+# Editor and operating system
+.vscode/
+.idea/
+.DS_Store

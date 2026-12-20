@@ -1,0 +1,1983 @@
+/* FRONTEND — scoped */
+/*
+ * MONETA UNIVERSAL DESIGN SYSTEM
+ * Frontend styles followed by Django Admin styles.
+ * Original styles extracted without redesign.
+ */
+
+
+
+/* ===== FRONTEND ===== */
+
+
+
+body.frontend {
+            color-scheme: dark;
+            --bg: #0c0f17;
+            --surface: rgba(29, 34, 50, .82);
+            --surface-light: rgba(255, 255, 255, .055);
+            --border: rgba(255, 255, 255, .09);
+            --text: #f3f2fa;
+            --muted: #858ba0;
+            --purple: #a99aff;
+            --green: #75d6aa;
+            --orange: #f4a56c;
+            --radius: 15px;
+            --font: "DM Sans", sans-serif;
+            --display: "Manrope", sans-serif;
+        }
+
+
+        
+body.frontend, body.frontend * {
+            box-sizing: border-box;
+        }
+
+
+        
+html:has(body.frontend) {
+            scroll-behavior: smooth;
+        }
+
+
+        
+body.frontend {
+            margin: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(ellipse at 78% 0%, #57479d29, transparent 36%),
+                radial-gradient(ellipse at 5% 90%, #315b6330, transparent 35%),
+                var(--bg);
+            color: var(--text);
+            font: 14px var(--font);
+        }
+
+
+        
+body.frontend a {
+            color: var(--purple);
+        }
+
+
+        
+body.frontend button,
+body.frontend input,
+body.frontend select,
+body.frontend textarea {
+            font: inherit;
+        }
+
+
+        
+body.frontend button {
+            cursor: pointer;
+        }
+
+
+        
+/* Application layout */
+
+        
+body.frontend .app-shell {
+            width: min(1500px, 100%);
+            min-height: 100vh;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 235px minmax(0, 1fr);
+        }
+
+
+        
+body.frontend .sidebar {
+            min-height: 100vh;
+            padding: 30px 17px;
+            border-right: 1px solid var(--border);
+            background: rgba(13, 16, 25, .78);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+        }
+
+
+        
+body.frontend .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 45px 8px;
+            color: var(--text);
+            text-decoration: none;
+            font: 800 23px var(--display);
+            letter-spacing: -1px;
+        }
+
+
+        
+body.frontend .brand-mark {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: end;
+            gap: 3px;
+            padding: 5px;
+            border-radius: 9px;
+            background: linear-gradient(145deg, #b9adff, #7864dc);
+        }
+
+
+        
+body.frontend .brand-mark i {
+            width: 4px;
+            border-radius: 4px;
+            background: white;
+        }
+
+
+        
+body.frontend .brand-mark i:nth-child(1) { height: 9px; }
+
+        
+body.frontend .brand-mark i:nth-child(2) { height: 15px; }
+
+        
+body.frontend .brand-mark i:nth-child(3) { height: 11px; }
+
+
+        
+body.frontend .brand .dot {
+            color: var(--purple);
+        }
+
+
+        
+body.frontend .nav-caption {
+            margin: 0 0 12px 11px;
+            color: #656c80;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+        }
+
+
+        
+body.frontend .sidebar nav {
+            display: grid;
+            gap: 6px;
+        }
+
+
+        
+body.frontend .nav-link {
+            min-height: 43px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 12px;
+            border-radius: 10px;
+            color: #9298aa;
+            text-decoration: none;
+            transition: .2s ease;
+        }
+
+
+        
+body.frontend .nav-link:hover,
+body.frontend .nav-link.active {
+            color: #ded8ff;
+            background: linear-gradient(100deg, #9987ff2e, #9987ff0f);
+        }
+
+
+        
+body.frontend .nav-link.active {
+            box-shadow: inset 2px 0 var(--purple);
+        }
+
+
+        
+body.frontend .sidebar-bottom {
+            margin-top: 35px;
+        }
+
+
+        
+/* Main content */
+
+        
+body.frontend .main-content {
+            min-width: 0;
+            padding: 0 38px 30px;
+        }
+
+
+        
+body.frontend .topbar {
+            min-height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+        }
+
+
+        
+body.frontend .breadcrumb {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+
+        
+body.frontend .breadcrumb strong {
+            color: var(--text);
+        }
+
+
+        
+body.frontend .page-content {
+            padding-top: 30px;
+            min-height: 65vh;
+        }
+
+
+        
+body.frontend .page-heading {
+            margin: 0 0 25px;
+        }
+
+
+        
+body.frontend .page-heading h1 {
+            margin: 0 0 7px;
+            font: 700 clamp(23px, 3vw, 30px) var(--display);
+            letter-spacing: -1px;
+        }
+
+
+        
+body.frontend .page-heading p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+
+        
+/* Glass surfaces */
+
+        
+body.frontend .glass-card,
+body.frontend .panel,
+body.frontend .stat-card {
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: linear-gradient(145deg, #1d2232e8, #151926e8);
+            box-shadow: 0 12px 35px #0002;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+
+        
+body.frontend .glass-card,
+body.frontend .panel {
+            padding: 20px;
+            margin-bottom: 17px;
+        }
+
+
+        
+body.frontend .glass-card h2,
+body.frontend .panel h2 {
+            margin: 0 0 14px;
+            font: 700 15px var(--display);
+        }
+
+
+        
+body.frontend .glass-card p,
+body.frontend .panel p {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+
+        
+body.frontend .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+
+        
+body.frontend .stat-card {
+            padding: 19px;
+        }
+
+
+        
+body.frontend .stat-value {
+            margin-top: 12px;
+            font: 700 clamp(20px, 2.5vw, 27px) var(--display);
+        }
+
+
+        
+body.frontend .stat-label {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+
+        
+/* Buttons */
+
+        
+body.frontend .glass-button,
+body.frontend .primary-button {
+            min-height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 9px 15px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            color: var(--text);
+            background: var(--surface-light);
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 700;
+            transition: .2s ease;
+        }
+
+
+        
+body.frontend .glass-button:hover {
+            background: #ffffff12;
+            transform: translateY(-1px);
+        }
+
+
+        
+body.frontend .primary-button {
+            color: #171426;
+            background: linear-gradient(115deg, #b4a6ff, #8977e9);
+            border: 0;
+            box-shadow: 0 7px 22px #927fe83b;
+        }
+
+
+        
+body.frontend .primary-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px #927fe85c;
+        }
+
+
+        
+/* Forms */
+
+        
+body.frontend label {
+            color: #aeb4c4;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+
+        
+body.frontend input,
+body.frontend select,
+body.frontend textarea {
+            width: 100%;
+            min-height: 39px;
+            margin: 7px 0 15px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+            background: #111625;
+            color: var(--text);
+        }
+
+
+        
+body.frontend input:focus,
+body.frontend select:focus,
+body.frontend textarea:focus {
+            border-color: #a99aff88;
+            box-shadow: 0 0 0 3px #a99aff12;
+        }
+
+
+        
+body.frontend input::placeholder,
+body.frontend textarea::placeholder {
+            color: #626a7d;
+        }
+
+
+        
+/* Tables */
+
+        
+body.frontend .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+
+        
+body.frontend table {
+            width: 100%;
+            min-width: 500px;
+            border-collapse: collapse;
+        }
+
+
+        
+body.frontend thead {
+            background: #ffffff05;
+        }
+
+
+        
+body.frontend th {
+            padding: 12px;
+            color: var(--muted);
+            text-align: left;
+            font-size: 9px;
+            letter-spacing: 1px;
+        }
+
+
+        
+body.frontend td {
+            padding: 13px 12px;
+            color: #c1c5d2;
+            border-top: 1px solid var(--border);
+            font-size: 11px;
+        }
+
+
+        
+body.frontend tbody tr:hover {
+            background: #ffffff05;
+        }
+
+
+        
+/* Footer */
+
+        
+body.frontend .footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 20px 2px 0;
+            color: #626a7d;
+            font-size: 9px;
+        }
+
+
+        
+@media  (max-width: 760px) {
+            
+body.frontend .app-shell {
+                display: block;
+            }
+
+
+            
+body.frontend .sidebar {
+                min-height: auto;
+                padding: 17px;
+                border-right: 0;
+                border-bottom: 1px solid var(--border);
+            }
+
+
+            
+body.frontend .brand {
+                margin: 0 0 16px 4px;
+            }
+
+
+            
+body.frontend .nav-caption {
+                display: none;
+            }
+
+
+            
+body.frontend .sidebar nav {
+                display: flex;
+                gap: 6px;
+                overflow-x: auto;
+            }
+
+
+            
+body.frontend .nav-link {
+                min-height: 37px;
+                flex: 0 0 auto;
+                padding: 0 11px;
+                font-size: 11px;
+            }
+
+
+            
+body.frontend .sidebar-bottom {
+                display: none;
+            }
+
+
+            
+body.frontend .main-content {
+                padding: 0 16px 22px;
+            }
+
+
+            
+body.frontend .topbar {
+                min-height: 55px;
+            }
+
+
+            
+body.frontend .page-content {
+                padding-top: 22px;
+            }
+
+
+            
+body.frontend .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 9px;
+            }
+
+
+            
+body.frontend .stat-card {
+                padding: 14px;
+            }
+
+
+            
+body.frontend .glass-card,
+body.frontend .panel {
+                padding: 16px;
+            }
+
+
+            
+body.frontend .footer {
+                font-size: 8px;
+            }
+
+        }
+
+
+        
+@media  (max-width: 380px) {
+            
+body.frontend .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        
+@media  (prefers-reduced-motion: reduce) {
+            
+body.frontend, body.frontend *,
+body.frontend *::before,
+body.frontend *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+
+        }
+
+
+
+
+/* DJANGO ADMIN — scoped */
+/* ===== DJANGO ADMIN ===== */
+
+
+
+body.moneta-admin {
+    color-scheme: dark;
+    --bg: #0c0f17;
+    --surface: rgba(255,255,255,.045);
+    --surface-hover: rgba(169,154,255,.09);
+    --border: rgba(255,255,255,.10);
+    --accent: #a99aff;
+    --green: #75d6aa;
+    --orange: #f4a56c;
+    --text: #f3f4f8;
+    --muted: #a4a9bb;
+}
+
+
+
+html:has(body.moneta-admin),
+body.moneta-admin {
+    background:
+        linear-gradient(rgba(9,11,22,.28), rgba(9,11,22,.28)),
+        url("/static/admin/moneta-glass-backdrop.svg")
+        center / cover fixed no-repeat,
+        var(--bg) !important;
+    color: var(--text) !important;
+    font-family: "DM Sans", sans-serif;
+}
+
+
+
+body.moneta-admin,
+body.moneta-admin #container,
+body.moneta-admin .main,
+body.moneta-admin #main,
+body.moneta-admin #content-start {
+    background-color: transparent !important;
+}
+
+
+
+body.moneta-admin #header {
+    min-height: 65px;
+    padding: 12px 25px;
+    background: rgba(12,15,23,.82) !important;
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+}
+
+
+
+body.moneta-admin #branding h1,
+body.moneta-admin #site-name {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+
+
+body.moneta-admin #branding a,
+body.moneta-admin #site-name a {
+    color: var(--text) !important;
+}
+
+
+
+body.moneta-admin #user-tools {
+    color: var(--muted) !important;
+    font-size: 12px;
+}
+
+
+
+body.moneta-admin #user-tools a,
+body.moneta-admin #user-tools button {
+    color: var(--accent) !important;
+}
+
+
+
+body.moneta-admin #user-tools button {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 12px;
+}
+
+
+
+body.moneta-admin #content {
+    color: var(--text) !important;
+    padding: 25px;
+}
+
+
+
+body.moneta-admin h1,
+body.moneta-admin h2,
+body.moneta-admin h3,
+body.moneta-admin h4,
+body.moneta-admin label,
+body.moneta-admin p,
+body.moneta-admin caption {
+    color: var(--text);
+}
+
+
+
+body.moneta-admin h1 {
+    font-weight: 750;
+    letter-spacing: -.6px;
+}
+
+
+
+body.moneta-admin a:link,
+body.moneta-admin a:visited {
+    color: var(--accent);
+}
+
+
+
+body.moneta-admin a:hover {
+    color: #d4ccff;
+}
+
+
+
+body.moneta-admin .breadcrumbs {
+    background: transparent !important;
+    padding: 15px 25px !important;
+    color: var(--muted) !important;
+}
+
+
+
+body.moneta-admin .module,
+body.moneta-admin #changelist,
+body.moneta-admin #changelist-filter,
+body.moneta-admin .inline-group,
+body.moneta-admin .dashboard .module,
+body.moneta-admin .selector,
+body.moneta-admin .submit-row,
+body.moneta-admin #content-related {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 15px !important;
+    overflow: hidden;
+    box-shadow: none !important;
+}
+
+
+
+body.moneta-admin .module h2,
+body.moneta-admin .module caption,
+body.moneta-admin .inline-group h2,
+body.moneta-admin #changelist .toplinks {
+    background: rgba(169,154,255,.09) !important;
+    color: var(--text) !important;
+    padding: 13px 16px !important;
+}
+
+
+
+body.moneta-admin #nav-sidebar {
+    background: rgba(12,15,23,.65) !important;
+    border-right: 1px solid var(--border) !important;
+}
+
+
+
+body.moneta-admin #nav-sidebar .current-app .section:link,
+body.moneta-admin #nav-sidebar .current-app .section:visited {
+    color: var(--accent) !important;
+}
+
+
+
+body.moneta-admin #nav-sidebar a {
+    color: var(--muted) !important;
+}
+
+
+
+body.moneta-admin #nav-sidebar a:hover {
+    background: var(--surface-hover) !important;
+    color: var(--text) !important;
+}
+
+
+
+body.moneta-admin table {
+    border-collapse: separate !important;
+    border-spacing: 0;
+    width: 100%;
+}
+
+
+
+body.moneta-admin thead th {
+    background: rgba(255,255,255,.045) !important;
+    color: var(--muted) !important;
+    border-bottom: 1px solid var(--border) !important;
+    padding: 13px !important;
+}
+
+
+
+body.moneta-admin td,
+body.moneta-admin th {
+    border-color: var(--border) !important;
+}
+
+
+
+body.moneta-admin tbody tr {
+    background: transparent !important;
+}
+
+
+
+body.moneta-admin tbody tr:hover {
+    background: var(--surface-hover) !important;
+}
+
+
+
+body.moneta-admin td {
+    color: var(--text);
+    padding: 12px !important;
+}
+
+
+
+body.moneta-admin .row1,
+body.moneta-admin .row2 {
+    background: transparent !important;
+}
+
+
+
+body.moneta-admin input:not([type=checkbox]):not([type=radio]),
+body.moneta-admin textarea,
+body.moneta-admin select {
+    background: rgba(255,255,255,.055) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 9px !important;
+    padding: 9px 11px !important;
+    max-width: 100%;
+}
+
+
+
+body.moneta-admin input:focus,
+body.moneta-admin textarea:focus,
+body.moneta-admin select:focus {
+    border-color: var(--accent) !important;
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(169,154,255,.12) !important;
+}
+
+
+
+body.moneta-admin select option {
+    background: #171827;
+    color: var(--text);
+}
+
+
+
+body.moneta-admin .button,
+body.moneta-admin input[type=submit],
+body.moneta-admin input[type=button],
+body.moneta-admin .submit-row input,
+body.moneta-admin a.button {
+    background: var(--accent) !important;
+    color: #10131d !important;
+    border: 0 !important;
+    border-radius: 9px !important;
+    padding: 10px 16px !important;
+    font-weight: 750 !important;
+}
+
+
+
+body.moneta-admin .button:hover,
+body.moneta-admin input[type=submit]:hover {
+    background: #c1b5ff !important;
+}
+
+
+
+body.moneta-admin .button.default,
+body.moneta-admin input.default {
+    background: var(--green) !important;
+    color: #10131d !important;
+}
+
+
+
+body.moneta-admin .deletelink,
+body.moneta-admin a.deletelink {
+    color: #ff8e9b !important;
+}
+
+
+
+body.moneta-admin .messagelist li {
+    border-radius: 10px;
+    padding: 13px 16px !important;
+    margin: 10px 0 !important;
+}
+
+
+
+body.moneta-admin .messagelist .success {
+    background: rgba(117,214,170,.13) !important;
+    color: var(--green) !important;
+}
+
+
+
+body.moneta-admin .messagelist .error {
+    background: rgba(255,100,120,.13) !important;
+    color: #ff9aaa !important;
+}
+
+
+
+body.moneta-admin .help,
+body.moneta-admin p.help,
+body.moneta-admin .quiet,
+body.moneta-admin .mini {
+    color: var(--muted) !important;
+}
+
+
+
+body.moneta-admin .object-tools a {
+    background: var(--accent) !important;
+    color: #10131d !important;
+    border-radius: 9px !important;
+}
+
+
+
+body.moneta-admin #footer {
+    color: var(--muted);
+    padding: 20px;
+}
+
+
+
+@media (max-width:767px) {
+    
+body.moneta-admin #header {
+        padding: 12px 15px;
+    }
+
+
+    
+body.moneta-admin #content {
+        padding: 14px;
+    }
+
+
+    
+body.moneta-admin .breadcrumbs {
+        padding: 12px 15px !important;
+    }
+
+
+    
+body.moneta-admin .module,
+body.moneta-admin #changelist,
+body.moneta-admin .inline-group {
+        border-radius: 11px !important;
+    }
+
+
+    
+body.moneta-admin #changelist table {
+        min-width: 650px;
+    }
+
+
+    
+body.moneta-admin .submit-row {
+        position: relative;
+    }
+
+}
+
+
+
+body.moneta-admin .moneta-brand {
+    color: #f3f4f8 !important;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    text-decoration: none !important;
+}
+
+
+body.moneta-admin .moneta-brand span {
+    color: #a99aff;
+}
+
+
+body.moneta-admin #header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+
+body.moneta-admin #branding {
+    float: none !important;
+}
+
+
+body.moneta-admin #user-tools.moneta-user-tools {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    text-align: right;
+}
+
+
+body.moneta-admin .moneta-user-tools a {
+    text-decoration: none !important;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 9px;
+    padding: 8px 12px;
+}
+
+
+body.moneta-admin #logout-form {
+    display: inline;
+}
+
+
+body.moneta-admin #logout-form button {
+    background: rgba(169,154,255,.13) !important;
+    color: #c9bdff !important;
+    border: 1px solid rgba(169,154,255,.3) !important;
+    border-radius: 9px;
+    padding: 8px 14px;
+}
+
+
+@media (max-width:767px) {
+    
+body.moneta-admin #header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 16px;
+    }
+
+    
+body.moneta-admin #user-tools.moneta-user-tools {
+        justify-content: flex-start;
+        gap: 8px;
+        text-align: left;
+    }
+
+}
+
+
+/* =========================================
+   MONETA ADMIN DASHBOARD
+   Scoped exclusively to Django Admin
+========================================= */
+
+body.moneta-admin .moneta-scene {
+    display: block;
+    min-height: 100vh;
+    width: 100%;
+    border-radius: 22px;
+    overflow: hidden;
+    background: #0c0f17;
+}
+
+body.moneta-admin .moneta-dashboard {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 28px;
+    color: #f3f4f8;
+}
+
+body.moneta-admin .moneta-hero {
+    padding: 30px;
+    margin-bottom: 28px;
+    border-radius: 22px;
+    border: 1px solid rgba(255,255,255,.2);
+    background: transparent;
+    --glass-frost: .12;
+}
+
+body.moneta-admin .moneta-eyebrow {
+    color: #c0b3ff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+body.moneta-admin .moneta-hero h1 {
+    color: #fff;
+    font-size: clamp(27px, 5vw, 40px);
+    margin: 12px 0;
+}
+
+body.moneta-admin .moneta-hero p {
+    color: #e0dcef;
+    margin: 0;
+}
+
+body.moneta-admin .moneta-section-title {
+    color: #fff;
+    font-size: 20px;
+    margin: 16px 0;
+}
+
+body.moneta-admin .moneta-app-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+}
+
+body.moneta-admin .moneta-app-card {
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 18px;
+    background: transparent;
+    --glass-frost: .18;
+    transition: transform .2s ease;
+}
+
+body.moneta-admin .moneta-app-card:hover {
+    transform: translateY(-3px);
+}
+
+body.moneta-admin .moneta-app-card h2 {
+    color: #fff;
+    font-size: 17px;
+    margin: 0 0 18px;
+}
+
+body.moneta-admin .moneta-model-list {
+    display: grid;
+    gap: 10px;
+}
+
+body.moneta-admin .moneta-model {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 13px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 12px;
+    background: transparent;
+    --glass-frost: .24;
+}
+
+body.moneta-admin .moneta-model a {
+    color: #eee9ff !important;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+body.moneta-admin .moneta-model a:hover {
+    color: #c4b5ff !important;
+}
+
+body.moneta-admin .moneta-add {
+    color: #9ce6c2 !important;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+body.moneta-admin .moneta-empty {
+    color: #d0c9e0;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    body.moneta-admin .moneta-dashboard {
+        padding: 16px;
+    }
+
+    body.moneta-admin .moneta-hero {
+        padding: 23px;
+    }
+
+    body.moneta-admin .moneta-app-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+/* =========================================
+   MONETA FRONTEND — ADMIN VISUAL ALIGNMENT
+   Scoped exclusively to body.frontend
+========================================= */
+
+body.frontend {
+    --surface: rgba(255,255,255,.045);
+    --surface-light: rgba(255,255,255,.055);
+    --border: rgba(255,255,255,.10);
+    --text: #f3f4f8;
+    --muted: #a4a9bb;
+    --purple: #a99aff;
+    --green: #75d6aa;
+
+    background-color: var(--bg);
+    background-image:
+        linear-gradient(rgba(9,11,22,.28), rgba(9,11,22,.28)),
+        url("/static/admin/moneta-glass-backdrop.svg");
+    background-position: center, center;
+    background-size: auto, cover;
+    background-attachment: scroll, fixed;
+    background-repeat: no-repeat, no-repeat;
+}
+
+body.frontend .sidebar {
+    background: rgba(12,15,23,.58);
+    border-right-color: rgba(255,255,255,.10);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+}
+
+body.frontend .topbar {
+    border-bottom-color: rgba(255,255,255,.10);
+}
+
+body.frontend .nav-link {
+    border: 1px solid transparent;
+    transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+
+body.frontend .nav-link:hover,
+body.frontend .nav-link.active {
+    color: #ded8ff;
+    background: rgba(169,154,255,.10);
+    border-color: rgba(169,154,255,.16);
+}
+
+body.frontend .glass-card,
+body.frontend .panel,
+body.frontend .stat-card {
+    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.16);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+}
+
+body.frontend .glass-card:hover,
+body.frontend .panel:hover,
+body.frontend .stat-card:hover {
+    border-color: rgba(169,154,255,.25);
+}
+
+body.frontend .glass-card h2,
+body.frontend .panel h2 {
+    color: #f3f4f8;
+}
+
+body.frontend .stat-value {
+    color: #fff;
+}
+
+body.frontend .stat-label {
+    color: #a4a9bb;
+}
+
+body.frontend .glass-button {
+    background: rgba(255,255,255,.055);
+    border: 1px solid rgba(255,255,255,.12);
+    color: #eee9ff;
+    border-radius: 9px;
+}
+
+body.frontend .glass-button:hover {
+    background: rgba(169,154,255,.13);
+    border-color: rgba(169,154,255,.30);
+}
+
+body.frontend .primary-button {
+    background: #a99aff;
+    color: #10131d;
+    border: 0;
+    border-radius: 9px;
+    box-shadow: none;
+}
+
+body.frontend .primary-button:hover {
+    background: #c1b5ff;
+    box-shadow: 0 7px 22px rgba(169,154,255,.18);
+}
+
+body.frontend label {
+    color: #c1c5d2;
+}
+
+body.frontend input:not([type=checkbox]):not([type=radio]),
+body.frontend select,
+body.frontend textarea {
+    background: rgba(255,255,255,.055);
+    color: var(--text);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 9px;
+}
+
+body.frontend input:focus,
+body.frontend select:focus,
+body.frontend textarea:focus {
+    border-color: var(--purple);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(169,154,255,.12);
+}
+
+body.frontend select option {
+    background: #171827;
+    color: var(--text);
+}
+
+body.frontend input::placeholder,
+body.frontend textarea::placeholder {
+    color: #858ba0;
+}
+
+body.frontend .table-wrapper {
+    background: rgba(255,255,255,.025);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 13px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+body.frontend thead {
+    background: rgba(255,255,255,.055);
+}
+
+body.frontend th {
+    color: #a4a9bb;
+}
+
+body.frontend td {
+    color: #d5d6e0;
+    border-top-color: rgba(255,255,255,.09);
+}
+
+body.frontend tbody tr:hover {
+    background: rgba(169,154,255,.07);
+}
+
+body.frontend .footer {
+    color: #858ba0;
+}
+
+@media (max-width: 760px) {
+    body.frontend {
+        background-attachment: scroll;
+    }
+
+    body.frontend .sidebar {
+        background: rgba(12,15,23,.78);
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+    }
+}
+
+
+
+/* =========================================
+   MONETA FRONTEND — LIQUID GLASS SYSTEM
+   Frontend only. Admin styles remain separate.
+========================================= */
+
+body.frontend {
+    background-color: #0c0f17;
+    background-image: url("/static/admin/moneta-glass-backdrop.svg");
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    color: #f3f4f8;
+}
+
+body.frontend .frontend-scene {
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+}
+
+body.frontend .app-shell {
+    position: relative;
+    background: transparent;
+}
+
+/* Sidebar and top navigation */
+body.frontend .sidebar,
+body.frontend .topbar {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.16);
+    --glass-frost: .22;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+body.frontend .sidebar {
+    border-radius: 0 20px 20px 0;
+    border-left: 0;
+    border-top: 0;
+    border-bottom: 0;
+}
+
+body.frontend .topbar {
+    border-radius: 16px;
+    margin: 12px 18px;
+    padding: 14px 20px;
+}
+
+/* Navigation links */
+body.frontend .nav-link {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 12px;
+    --glass-frost: .18;
+    color: #e8e7f1;
+}
+
+body.frontend .nav-link:hover,
+body.frontend .nav-link.active {
+    background: transparent;
+    border-color: rgba(190,174,255,.48);
+    color: #fff;
+    --glass-frost: .32;
+}
+
+/* Main content surfaces */
+body.frontend .glass-card,
+body.frontend .panel,
+body.frontend .stat-card,
+body.frontend .table-wrapper {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.18);
+    --glass-frost: .22;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+body.frontend .glass-card {
+    padding: 24px;
+}
+
+body.frontend .stat-card {
+    border-radius: 15px;
+    --glass-frost: .30;
+}
+
+body.frontend .glass-card:hover,
+body.frontend .stat-card:hover,
+body.frontend .panel:hover {
+    border-color: rgba(190,174,255,.42);
+}
+
+/* Table */
+body.frontend .table-wrapper {
+    overflow-x: auto;
+}
+
+body.frontend table {
+    background: transparent;
+}
+
+body.frontend thead,
+body.frontend tbody tr,
+body.frontend th,
+body.frontend td {
+    background: transparent;
+}
+
+body.frontend tbody tr:hover {
+    background: rgba(255,255,255,.07);
+}
+
+/* Buttons and form controls */
+body.frontend .glass-button,
+body.frontend .primary-button {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 11px;
+    color: #f3f0ff;
+    --glass-frost: .25;
+    box-shadow: none;
+}
+
+body.frontend .glass-button:hover,
+body.frontend .primary-button:hover {
+    background: rgba(255,255,255,.07);
+    border-color: rgba(190,174,255,.55);
+    color: #fff;
+    box-shadow: 0 5px 22px rgba(0,0,0,.15);
+}
+
+body.frontend input:not([type=checkbox]):not([type=radio]),
+body.frontend select,
+body.frontend textarea {
+    background: rgba(12,15,23,.25);
+    border: 1px solid rgba(255,255,255,.20);
+    border-radius: 11px;
+    color: #f3f4f8;
+    box-shadow: none;
+}
+
+body.frontend input:focus,
+body.frontend select:focus,
+body.frontend textarea:focus {
+    border-color: rgba(190,174,255,.70);
+    box-shadow: 0 0 0 3px rgba(190,174,255,.13);
+}
+
+/* Footer */
+body.frontend .footer {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 14px;
+    --glass-frost: .16;
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+    body.frontend {
+        background-attachment: scroll;
+    }
+
+    body.frontend .topbar {
+        margin: 10px;
+        padding: 12px;
+    }
+
+    body.frontend .glass-card {
+        padding: 17px;
+    }
+}
+
+
+/* =========================================
+   MONETA — LIQUID GLASS REFINEMENT
+   Shared visual language, scoped by page
+========================================= */
+
+/* Frontend glass panes */
+body.frontend .sidebar {
+    --glass-frost: .32;
+    --glass-chroma: .025;
+    --glass-depth: 1.2;
+    --glass-glow: .8;
+    --glass-shadow: .7;
+    --glass-tint: rgba(150, 165, 195, .08);
+}
+
+body.frontend .topbar,
+body.frontend .footer {
+    --glass-frost: .28;
+    --glass-chroma: .02;
+    --glass-depth: 1.1;
+    --glass-glow: .65;
+    --glass-shadow: .55;
+    --glass-tint: rgba(160, 175, 205, .07);
+}
+
+body.frontend .nav-link {
+    --glass-frost: .25;
+    --glass-chroma: .02;
+    --glass-depth: .9;
+    --glass-glow: .5;
+    --glass-tint: rgba(160, 175, 205, .06);
+}
+
+body.frontend .glass-card,
+body.frontend .panel,
+body.frontend .stat-card,
+body.frontend .table-wrapper {
+    --glass-frost: .3;
+    --glass-chroma: .025;
+    --glass-depth: 1.15;
+    --glass-glow: .7;
+    --glass-shadow: .65;
+    --glass-tint: rgba(160, 175, 205, .07);
+}
+
+/* Frontend controls */
+body.frontend .glass-button,
+body.frontend .primary-button {
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+}
+
+/* Admin scene */
+body.moneta-admin .moneta-scene {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+}
+
+body.moneta-admin .moneta-hero {
+    --glass-frost: .32;
+    --glass-chroma: .025;
+    --glass-depth: 1.2;
+    --glass-glow: .8;
+    --glass-shadow: .7;
+    --glass-tint: rgba(150, 165, 195, .08);
+}
+
+body.moneta-admin .moneta-app-card {
+    --glass-frost: .3;
+    --glass-chroma: .025;
+    --glass-depth: 1.1;
+    --glass-glow: .65;
+    --glass-shadow: .6;
+    --glass-tint: rgba(150, 165, 195, .07);
+}
+
+/* Model rows: CSS glass, not separate WebGL panes */
+body.moneta-admin .moneta-model {
+    background: rgba(190, 200, 220, .055);
+    border: 1px solid rgba(220, 230, 255, .13);
+    backdrop-filter: blur(14px) saturate(135%);
+    -webkit-backdrop-filter: blur(14px) saturate(135%);
+    transition: background .2s ease, border-color .2s ease;
+}
+
+body.moneta-admin .moneta-model:hover {
+    background: rgba(190, 200, 220, .10);
+    border-color: rgba(190, 174, 255, .38);
+}
+
+/* Consistent focus visibility */
+body.frontend :focus-visible,
+body.moneta-admin :focus-visible {
+    outline: 2px solid rgba(190, 174, 255, .85);
+    outline-offset: 3px;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    body.frontend *,
+    body.moneta-admin * {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* Mobile refinement */
+@media (max-width: 760px) {
+    body.frontend .frontend-scene {
+        min-height: 100vh;
+    }
+
+    body.frontend .sidebar,
+    body.frontend .topbar,
+    body.frontend .glass-card,
+    body.frontend .stat-card {
+        border-radius: 14px;
+    }
+}
+
+@media (max-width: 600px) {
+    body.moneta-admin .moneta-scene {
+        border-radius: 0;
+    }
+
+    body.moneta-admin .moneta-model {
+        padding: 11px;
+        gap: 8px;
+    }
+}
+
+
+/* =========================================
+   MONETA — LIQUID GLASS REFINEMENT
+   Shared visual language, scoped by page
+========================================= */
+
+/* Frontend glass panes */
+body.frontend .sidebar {
+    --glass-frost: .32;
+    --glass-chroma: .025;
+    --glass-depth: 1.2;
+    --glass-glow: .8;
+    --glass-shadow: .7;
+    --glass-tint: rgba(150, 165, 195, .08);
+}
+
+body.frontend .topbar,
+body.frontend .footer {
+    --glass-frost: .28;
+    --glass-chroma: .02;
+    --glass-depth: 1.1;
+    --glass-glow: .65;
+    --glass-shadow: .55;
+    --glass-tint: rgba(160, 175, 205, .07);
+}
+
+body.frontend .nav-link {
+    --glass-frost: .25;
+    --glass-chroma: .02;
+    --glass-depth: .9;
+    --glass-glow: .5;
+    --glass-tint: rgba(160, 175, 205, .06);
+}
+
+body.frontend .glass-card,
+body.frontend .panel,
+body.frontend .stat-card,
+body.frontend .table-wrapper {
+    --glass-frost: .3;
+    --glass-chroma: .025;
+    --glass-depth: 1.15;
+    --glass-glow: .7;
+    --glass-shadow: .65;
+    --glass-tint: rgba(160, 175, 205, .07);
+}
+
+/* Frontend controls */
+body.frontend .glass-button,
+body.frontend .primary-button {
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+}
+
+/* Admin scene */
+body.moneta-admin .moneta-scene {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+}
+
+body.moneta-admin .moneta-hero {
+    --glass-frost: .32;
+    --glass-chroma: .025;
+    --glass-depth: 1.2;
+    --glass-glow: .8;
+    --glass-shadow: .7;
+    --glass-tint: rgba(150, 165, 195, .08);
+}
+
+body.moneta-admin .moneta-app-card {
+    --glass-frost: .3;
+    --glass-chroma: .025;
+    --glass-depth: 1.1;
+    --glass-glow: .65;
+    --glass-shadow: .6;
+    --glass-tint: rgba(150, 165, 195, .07);
+}
+
+/* Model rows: CSS glass, not separate WebGL panes */
+body.moneta-admin .moneta-model {
+    background: rgba(190, 200, 220, .055);
+    border: 1px solid rgba(220, 230, 255, .13);
+    backdrop-filter: blur(14px) saturate(135%);
+    -webkit-backdrop-filter: blur(14px) saturate(135%);
+    transition: background .2s ease, border-color .2s ease;
+}
+
+body.moneta-admin .moneta-model:hover {
+    background: rgba(190, 200, 220, .10);
+    border-color: rgba(190, 174, 255, .38);
+}
+
+/* Consistent focus visibility */
+body.frontend :focus-visible,
+body.moneta-admin :focus-visible {
+    outline: 2px solid rgba(190, 174, 255, .85);
+    outline-offset: 3px;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    body.frontend *,
+    body.moneta-admin * {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* Mobile refinement */
+@media (max-width: 760px) {
+    body.frontend .frontend-scene {
+        min-height: 100vh;
+    }
+
+    body.frontend .sidebar,
+    body.frontend .topbar,
+    body.frontend .glass-card,
+    body.frontend .stat-card {
+        border-radius: 14px;
+    }
+}
+
+@media (max-width: 600px) {
+    body.moneta-admin .moneta-scene {
+        border-radius: 0;
+    }
+
+    body.moneta-admin .moneta-model {
+        padding: 11px;
+        gap: 8px;
+    }
+}
+
+
+/* ADMIN HERO NAVBAR */
+body.moneta-admin #header {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    gap: 18px !important;
+    margin: 20px 22px 24px !important;
+    padding: 24px !important;
+    min-height: 125px !important;
+    border: 1px solid rgba(210,230,255,.30) !important;
+    border-radius: 24px !important;
+    background:
+        linear-gradient(125deg,
+            rgba(0,170,220,.22),
+            rgba(85,90,190,.22),
+            rgba(180,80,160,.16)
+        ) !important;
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,.25),
+        0 16px 40px rgba(0,0,0,.20) !important;
+    backdrop-filter: blur(24px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+}
+
+body.moneta-admin #branding {
+    display: block !important;
+    float: none !important;
+}
+
+body.moneta-admin #branding::after {
+    content: "ADMINISTRATION";
+    display: block;
+    margin-top: 5px;
+    color: #c8c0ff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+
+body.moneta-admin #user-tools.moneta-user-tools {
+    width: 100%;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    text-align: left !important;
+}
+
+body.moneta-admin .moneta-user-tools a,
+body.moneta-admin #logout-form button {
+    padding: 10px 16px !important;
+    border: 1px solid rgba(220,235,255,.28) !important;
+    border-radius: 13px !important;
+    background: rgba(210,225,255,.10) !important;
+    color: #eeeaff !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+}
+
+body.moneta-admin #user-tools > span {
+    color: #e5e7f5 !important;
+}
+
+@media (max-width: 600px) {
+    body.moneta-admin #header {
+        margin: 12px !important;
+        padding: 20px !important;
+        border-radius: 20px !important;
+    }
+
+    body.moneta-admin #user-tools.moneta-user-tools {
+        flex-wrap: wrap !important;
+    }
+}
+
+
+
+/* ADMIN NATIVE LIQUID GLASS — MODEL ROWS */
+body.moneta-admin .moneta-model {
+    background: transparent;
+    border: 1px solid rgba(225, 235, 255, .24);
+    border-radius: 14px;
+
+    --glass-frost: .22;
+    --glass-chroma: .045;
+    --glass-depth: 1.35;
+    --glass-glow: 1.15;
+    --glass-shadow: .72;
+    --glass-tint: rgba(155, 180, 230, .055);
+    --glass-ior: 1.48;
+    --glass-dome: 1.2;
+    --glass-pull: 11;
+
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+
+    transition: border-color .25s ease;
+}
+
+body.moneta-admin .moneta-model:hover {
+    border-color: rgba(190, 205, 255, .48);
+}
+
+/* ADMIN PREMIUM LIQUID GLASS — HERO */
+body.moneta-admin .moneta-hero {
+    background: transparent;
+    border: 1px solid rgba(235, 240, 255, .30);
+
+    --glass-frost: .16;
+    --glass-chroma: .055;
+    --glass-depth: 1.5;
+    --glass-glow: 1.4;
+    --glass-shadow: .8;
+    --glass-tint: rgba(155, 180, 235, .045);
+    --glass-ior: 1.52;
+    --glass-dome: 1.35;
+    --glass-pull: 13;
+}
+
+/* ADMIN PREMIUM LIQUID GLASS — APPLICATION CARDS */
+body.moneta-admin .moneta-app-card {
+    background: transparent;
+    border: 1px solid rgba(225, 235, 255, .26);
+
+    --glass-frost: .20;
+    --glass-chroma: .045;
+    --glass-depth: 1.35;
+    --glass-glow: 1.2;
+    --glass-shadow: .75;
+    --glass-tint: rgba(155, 180, 230, .05);
+    --glass-ior: 1.48;
+    --glass-dome: 1.2;
+    --glass-pull: 11;
+}
+

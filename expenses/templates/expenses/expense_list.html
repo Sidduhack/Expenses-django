@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Transactions{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <p style="color: var(--purple); font-size: 10px; font-weight: 700; letter-spacing: 1.5px;">
+        YOUR MONEY MOVEMENT
+    </p>
+    <h1>Transactions</h1>
+    <p>View and manage your expense records.</p>
+</section>
+
+<section glass class="glass-card">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px;">
+        <h2 style="margin: 0;">All expenses</h2>
+        <span style="color: var(--muted); font-size: 11px;">
+            {{ expenses|length }} records
+        </span>
+    </div>
+
+    <div glass class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>TITLE</th>
+                    <th>CATEGORY</th>
+                    <th>DATE</th>
+                    <th>AMOUNT</th>
+                    <th>ACTION</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for e in expenses %}
+                <tr>
+                    <td>{{ e.title|default:e.category }}</td>
+                    <td>{{ e.category }}</td>
+                    <td>{{ e.date|date:"d M Y" }}</td>
+                    <td style="color: var(--orange); font-weight: 700;">
+                        ₹{{ e.amount }}
+                    </td>
+                    <td>
+                        <a class="glass-button" href="/expenses/{{ e.pk }}/">
+                            View details ↗
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" style="text-align: center; padding: 35px; color: var(--muted);">
+                        No expenses found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+{% endblock %}

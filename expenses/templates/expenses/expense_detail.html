@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Expense details{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <p style="color: var(--purple); font-size: 10px; font-weight: 700; letter-spacing: 1.5px;">
+        TRANSACTION INFORMATION
+    </p>
+    <h1>Expense details</h1>
+    <p>Review the information for this expense.</p>
+</section>
+
+<section glass class="glass-card">
+    <p style="font-size: 11px; color: var(--muted);">EXPENSE TITLE</p>
+    <h2 style="font-size: 23px;">
+        {{ expense.title|default:expense.category }}
+    </h2>
+
+    <div class="stats-grid">
+        <div glass class="stat-card">
+            <p class="stat-label">Amount</p>
+            <p class="stat-value" style="color: var(--orange);">
+                ₹{{ expense.amount }}
+            </p>
+        </div>
+
+        <div glass class="stat-card">
+            <p class="stat-label">Category</p>
+            <p class="stat-value" style="font-size: 17px;">
+                {{ expense.category }}
+            </p>
+        </div>
+
+        <div glass class="stat-card">
+            <p class="stat-label">Date</p>
+            <p class="stat-value" style="font-size: 17px;">
+                {{ expense.date|date:"d M Y" }}
+            </p>
+        </div>
+    </div>
+
+    <div style="margin-top: 18px;">
+        <p style="color: var(--muted); font-size: 11px;">NOTE</p>
+        <p>{{ expense.note|default:"No note added." }}</p>
+    </div>
+
+    <a class="glass-button" href="/expenses/" style="margin-top: 20px;">
+        ← Back to transactions
+    </a>
+</section>
+
+{% endblock %}

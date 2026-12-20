@@ -1,0 +1,69 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block title %}Control Center · Administration{% endblock %}
+
+{% block extrahead %}
+{{ block.super }}
+<script type="module" src="https://cdn.jsdelivr.net/gh/MuhammadaliMS/liquid-glass@1/dist/liquid-glass.js"></script>
+{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+
+{% endblock %}
+
+{% block nav-breadcrumbs %}{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block content_title %}{% endblock %}
+
+{% block content %}
+<liquid-glass
+    class="moneta-scene"
+    backdrop="aurora"
+    dim=".25"
+>
+    <div class="moneta-dashboard">
+
+        <section glass class="moneta-hero">
+            <div class="moneta-eyebrow">ADMINISTRATION</div>
+            <h1>Control Center</h1>
+            <p>Manage your financial workspace from one place.</p>
+        </section>
+
+        <div class="moneta-eyebrow">WORKSPACE</div>
+        <h2 class="moneta-section-title">Your applications</h2>
+
+        <div class="moneta-app-grid">
+            {% for app in app_list %}
+            <section glass class="moneta-app-card">
+                <h2>{{ app.name }}</h2>
+
+                <div class="moneta-model-list">
+                    {% for model in app.models %}
+                    <div glass class="moneta-model">
+                        {% if model.admin_url %}
+                            <a href="{{ model.admin_url }}">{{ model.name }}</a>
+                        {% else %}
+                            <span>{{ model.name }}</span>
+                        {% endif %}
+
+                        {% if model.add_url %}
+                            <a class="moneta-add" href="{{ model.add_url }}">+ Add</a>
+                        {% endif %}
+                    </div>
+                    {% empty %}
+                    <p class="moneta-empty">No available models.</p>
+                    {% endfor %}
+                </div>
+            </section>
+            {% empty %}
+            <p class="moneta-empty">No applications available.</p>
+            {% endfor %}
+        </div>
+
+    </div>
+</liquid-glass>
+{% endblock %}
+
+{% block sidebar %}{% endblock %}
