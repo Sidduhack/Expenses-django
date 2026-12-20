@@ -20,7 +20,6 @@
             <h1>Your money, in focus.</h1>
             <p>A clear view of the expenses you've recorded.</p>
         </div>
-        <a class="dash-primary" href="/admin/expenses/expense/add/"><span aria-hidden="true">＋</span> Add expense</a>
     </section>
 
     <section class="dash-grid dash-metrics" aria-label="Expense summary">
@@ -99,9 +98,9 @@
 
         {% if expenses %}
         <div class="transaction-table-wrap">
-            <table class="transaction-table">
+            <table class="transaction-table" aria-label="Recent expense transactions">
                 <thead>
-                    <tr><th>TRANSACTION</th><th>CATEGORY</th><th>DATE</th><th style="text-align:right">AMOUNT</th></tr>
+                    <tr><th scope="col">TRANSACTION</th><th scope="col">CATEGORY</th><th scope="col">DATE</th><th scope="col" style="text-align:right">AMOUNT</th></tr>
                 </thead>
                 <tbody>
                     {% for expense in expenses %}
@@ -126,22 +125,6 @@
             <div style="margin-top:16px"><a class="dash-primary" href="/admin/expenses/expense/add/">＋ Add your first expense</a></div>
         </div>
         {% endif %}
-    </section>
-
-    <section class="dash-card dash-panel">
-        <div class="dash-panel-head">
-            <div>
-                <h2>Budget tracking</h2>
-                <p>A budget summary will appear when budget records are available.</p>
-            </div>
-        </div>
-        <div class="budget-placeholder">
-            <span class="budget-placeholder-icon" aria-hidden="true">◷</span>
-            <div>
-                <strong>Budget data is not connected yet</strong>
-                <p>This dashboard is currently using your existing Expense records only. It does not invent budget limits, income or account balances.</p>
-            </div>
-        </div>
     </section>
 
     <footer class="dash-footer">

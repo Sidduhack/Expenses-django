@@ -10,27 +10,6 @@
     <script type="module" src="https://cdn.jsdelivr.net/gh/MuhammadaliMS/liquid-glass@1/dist/liquid-glass.js"></script>
     <script src="{% static 'expenses/js/spotlight-dock.js' %}" defer></script>
     {% block extra_css %}{% endblock %}
-    <style>
-        .mobile-dock { display:none; }
-        @media (max-width:850px) {
-            .mobile-dock {
-                position:fixed; z-index:70; left:50%; bottom:max(12px,env(safe-area-inset-bottom));
-                transform:translateX(-50%); display:flex; align-items:center; justify-content:space-around;
-                width:min(460px,calc(100% - 28px)); min-height:66px; padding:7px 10px;
-                border:1px solid rgba(255,255,255,.17); border-radius:23px;
-                background:rgba(18,23,35,.78); box-shadow:0 18px 55px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.12);
-                -webkit-backdrop-filter:blur(26px) saturate(155%); backdrop-filter:blur(26px) saturate(155%);
-            }
-            .dock-link { display:flex; flex:1; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-width:0; color:#9ba6ba; }
-            .dock-link>span { font-size:20px; line-height:1; }
-            .dock-link small { font-size:9px; font-weight:650; }
-            .dock-link.active { color:#c6d9ff; }
-            .dock-add { display:grid; place-items:center; width:43px; height:43px; flex:0 0 43px; margin:0 5px; border:1px solid rgba(255,255,255,.35); border-radius:16px; background:linear-gradient(140deg,#d1e1ff,#88b1f2); box-shadow:0 8px 22px rgba(111,153,225,.3); color:#101a2c; font-size:26px; font-weight:500; }
-        }
-        .dash-top-date { color:var(--muted); font-size:12px; }
-        .dash-top-add { display:inline-flex; align-items:center; min-height:36px; padding:0 12px; border:1px solid rgba(255,255,255,.18); border-radius:11px; background:rgba(255,255,255,.07); color:var(--text); font-size:11px; font-weight:700; }
-        @media (max-width:600px) { .dash-top-date { display:none; } .dash-top-add { min-height:34px; padding:0 10px; font-size:10px; } }
-    </style>
 </head>
 <body class="app-body">
     <liquid-glass class="app-glass-scene" backdrop="{% static 'expenses/images/glass-backdrop.svg' %}" dim="0.04" reduce-motion>
@@ -75,18 +54,20 @@
                 </footer>
             </div>
 
-            <div class="radial-backdrop" data-radial-close aria-hidden="true"></div>
             <nav class="spotlight-dock" aria-label="Mobile navigation">
-<div class="spotlight-beam" aria-hidden="true"></div>
-<a href="/expenses/" class="spotlight-tab" data-spotlight-tab="0" aria-label="Home"><span>⌂</span><small>Home</small></a>
-<a href="/expenses/#transactions" class="spotlight-tab" data-spotlight-tab="1" aria-label="Activity"><span>≋</span><small>Activity</small></a>
-<a href="/expenses/#analytics" class="spotlight-tab" data-spotlight-tab="2" aria-label="Insights"><span>▤</span><small>Insights</small></a>
-<a href="/admin/" class="spotlight-tab" data-spotlight-tab="3" aria-label="Manage"><span>⚙</span><small>Manage</small></a>
-<button class="spotlight-add" type="button" aria-label="Open quick actions" aria-expanded="false" aria-controls="radialOrbit">+</button>
-<div class="radial-orbit" id="radialOrbit" aria-hidden="true">
-  <a class="radial-action radial-expense" href="/admin/expenses/expense/add/" tabindex="-1"><span aria-hidden="true">＋</span><small>Add Expense</small></a>
-  <button class="radial-action radial-budget" type="button" disabled tabindex="-1" aria-label="Add Budget coming later"><span aria-hidden="true">▤</span><small>Add Budget</small></button>
-</div>
+    <a href="/expenses/" class="spotlight-tab" data-spotlight-tab="0" aria-label="Home">
+        <span aria-hidden="true">⌂</span><small>Home</small>
+    </a>
+    <a href="/expenses/#transactions" class="spotlight-tab" data-spotlight-tab="1" aria-label="Activity">
+        <span aria-hidden="true">≋</span><small>Activity</small>
+    </a>
+    <a href="/expenses/#analytics" class="spotlight-tab" data-spotlight-tab="2" aria-label="Insights">
+        <span aria-hidden="true">▤</span><small>Insights</small>
+    </a>
+    <a href="/admin/" class="spotlight-tab" data-spotlight-tab="3" aria-label="Manage">
+        <span aria-hidden="true">⚙</span><small>Manage</small>
+    </a>
+    <a class="spotlight-add" href="/admin/expenses/expense/add/" aria-label="Add expense">+</a>
 </nav>
         </div>
     </liquid-glass>

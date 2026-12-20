@@ -17,25 +17,25 @@
 {% block content_title %}{% endblock %}
 
 {% block content %}
-    <div class="moneta-dashboard">
+    <div class="admin-dashboard">
 
-        <section glass class="moneta-hero">
-            <div class="moneta-eyebrow">ADMINISTRATION</div>
+        <section glass class="admin-hero">
+            <div class="admin-eyebrow">ADMINISTRATION</div>
             <h1>Control Center</h1>
             <p>Manage your financial workspace from one place.</p>
         </section>
 
-        <div class="moneta-eyebrow">WORKSPACE</div>
-        <h2 class="moneta-section-title">Your applications</h2>
+        <div class="admin-eyebrow">WORKSPACE</div>
+        <h2 class="admin-section-title">Your applications</h2>
 
-        <div class="moneta-app-grid">
+        <div class="admin-app-grid">
             {% for app in app_list %}
-            <section glass class="moneta-app-card">
+            <section glass class="admin-app-card">
                 <h2>{{ app.name }}</h2>
 
-                <div class="moneta-model-list">
+                <div class="admin-model-list">
                     {% for model in app.models %}
-                    <div glass class="moneta-model">
+                    <div glass class="admin-model">
                         {% if model.admin_url %}
                             <a href="{{ model.admin_url }}">{{ model.name }}</a>
                         {% else %}
@@ -43,16 +43,16 @@
                         {% endif %}
 
                         {% if model.add_url %}
-                            <a class="moneta-add" href="{{ model.add_url }}">+ Add</a>
+                            <a class="admin-add" href="{{ model.add_url }}">+ Add</a>
                         {% endif %}
                     </div>
                     {% empty %}
-                    <p class="moneta-empty">No available models.</p>
+                    <p class="admin-empty">No available models.</p>
                     {% endfor %}
                 </div>
             </section>
             {% empty %}
-            <p class="moneta-empty">No applications available.</p>
+            <p class="admin-empty">No applications available.</p>
             {% endfor %}
         </div>
 

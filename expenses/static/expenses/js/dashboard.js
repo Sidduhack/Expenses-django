@@ -58,7 +58,16 @@
   const palette = ["#6faeff", "#63c4c2", "#8a9fe8", "#7dadd6", "#a0b7d0", "#6d8fc0"];
   const categoryTotals = new Map();
   records.forEach((item) => categoryTotals.set(item.category, (categoryTotals.get(item.category) || 0) + item.amount));
-  const categories = Array.from(categoryTotals.entries()).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const sortedCategories = Array.from(categoryTotals.entries())
+    .sort((a, b) => b[1] - a[1]);
+
+  const categories = sortedCategories.length > 6
+    ? [
+        ...sortedCategories.slice(0, 5),
+        ["Other", sortedCategories.slice(5).reduce((sum, entry) => sum + entry[1], 0)]
+      ]
+    : sortedCategories;
+
   const donut = root.querySelector("[data-category-donut]");
   const legend = root.querySelector("[data-category-legend]");
 

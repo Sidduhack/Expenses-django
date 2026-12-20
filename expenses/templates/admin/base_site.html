@@ -1,7 +1,7 @@
 {% extends "admin/base.html" %}
 {% load static %}
 
-{% block bodyclass %}moneta-admin{% endblock %}
+{% block bodyclass %}admin-interface{% endblock %}
 
 {% block title %}{{ title }} · Administration{% endblock %}
 
@@ -11,21 +11,21 @@
 {% endblock %}
 
 {% block header %}
-<liquid-glass class="moneta-scene" backdrop="aurora" dim=".25">
+<liquid-glass class="admin-scene" backdrop="aurora" dim=".25">
     {{ block.super }}
 {% endblock %}
 
 {% block branding %}
 <h1 id="site-name">
-    <a href="{% url 'admin:index' %}" class="moneta-brand">
-       <span></span>
+    <a href="{% url 'admin:index' %}" class="admin-brand">
+       <span>Expense Tracker</span>
     </a>
 </h1>
 {% endblock %}
 
 {% block usertools %}
 {% if has_permission %}
-<div id="user-tools" class="moneta-user-tools">
+<div id="user-tools" class="admin-user-tools">
     <span>Welcome, <strong>{% firstof user.get_short_name user.get_username %}</strong></span>
     {% if site_url %}
         <a href="{{ site_url }}">View site</a>
@@ -50,7 +50,7 @@
 {{ block.super }}
 <script>
 customElements.whenDefined("liquid-glass").then(() => {
-    const scene = document.querySelector(".moneta-scene");
+    const scene = document.querySelector(".admin-scene");
 
     if (!scene) return;
 
@@ -66,7 +66,7 @@ customElements.whenDefined("liquid-glass").then(() => {
     });
 
     // Dashboard already has its own hero and application glass panes.
-    if (!scene.querySelector(".moneta-dashboard")) {
+    if (!scene.querySelector(".admin-dashboard")) {
         const content = scene.querySelector("#content");
         if (content) content.setAttribute("glass", "");
     }
