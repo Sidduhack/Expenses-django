@@ -32,10 +32,10 @@
     </style>
 </head>
 <body class="app-body">
-    <liquid-glass class="app-glass-scene" backdrop="aurora" colors="#6257d9 #2879bd #159b91 #8d5acb" dim="0.12">
+    <liquid-glass class="app-glass-scene" backdrop="{% static 'expenses/images/glass-backdrop.svg' %}" dim="0.04" reduce-motion>
         <div class="app-layout">
             <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
-            <aside class="app-sidebar" id="appSidebar" glass>
+            <aside class="app-sidebar" id="appSidebar">
                 <a href="/expenses/" class="app-brand" aria-label="Expense Tracker home">
                     <span class="brand-mark">E</span>
                     <span class="brand-name">Expense Tracker</span>
@@ -63,7 +63,7 @@
 
             <div class="app-main">
                 <header class="app-topbar" glass>
-                    <button glass class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-controls="appSidebar" aria-expanded="false">☰</button>
+                    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-controls="appSidebar" aria-expanded="false">☰</button>
                     <div class="topbar-heading">{% block page_heading %}Overview{% endblock %}</div>
                     <div class="topbar-actions">{% block topbar_actions %}{% endblock %}</div>
                 </header>
@@ -81,7 +81,7 @@
                 <a href="/expenses/#transactions" class="dock-link">
                     <span aria-hidden="true">↔</span><small>Activity</small>
                 </a>
-                <a glass href="/admin/expenses/expense/add/" class="dock-add" aria-label="Add expense">＋</a>
+                <a href="/admin/expenses/expense/add/" class="dock-add" aria-label="Add expense">＋</a>
                 <a href="/expenses/#analytics" class="dock-link">
                     <span aria-hidden="true">◫</span><small>Insights</small>
                 </a>
