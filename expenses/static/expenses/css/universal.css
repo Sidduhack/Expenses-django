@@ -906,3 +906,44 @@ textarea {
     background: transparent;
 }
 
+
+
+/* MOBILE SIDEBAR — DIMMED, FROSTED PAGE BACKDROP */
+.sidebar-backdrop { display: none; }
+
+@media (max-width: 850px) {
+    .sidebar-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 45;
+        background: rgba(4, 7, 14, 0.48);
+        -webkit-backdrop-filter: blur(0);
+        backdrop-filter: blur(0);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 260ms ease, visibility 260ms ease,
+                    backdrop-filter 260ms ease, -webkit-backdrop-filter 260ms ease;
+    }
+    .sidebar-backdrop.is-active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        -webkit-backdrop-filter: blur(9px) saturate(125%);
+        backdrop-filter: blur(9px) saturate(125%);
+    }
+    .app-sidebar {
+        z-index: 50;
+        background: rgba(15, 20, 33, 0.76);
+        border-right: 1px solid rgba(255, 255, 255, 0.19);
+        box-shadow: 22px 0 65px rgba(0, 0, 0, 0.38);
+        -webkit-backdrop-filter: blur(26px) saturate(155%);
+        backdrop-filter: blur(26px) saturate(155%);
+    }
+    body.sidebar-open { overflow: hidden; touch-action: none; }
+    .app-sidebar.is-open { transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .sidebar-backdrop { transition: none; }
+}
