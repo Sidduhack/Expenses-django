@@ -74,21 +74,14 @@
                 </footer>
             </div>
 
-            <nav glass class="mobile-dock" aria-label="Mobile navigation">
-                <a href="/expenses/" class="dock-link{% if request.path == '/expenses/' %} active{% endif %}">
-                    <span aria-hidden="true">⌂</span><small>Home</small>
-                </a>
-                <a href="/expenses/#transactions" class="dock-link">
-                    <span aria-hidden="true">↔</span><small>Activity</small>
-                </a>
-                <a href="/admin/expenses/expense/add/" class="dock-add" aria-label="Add expense">＋</a>
-                <a href="/expenses/#analytics" class="dock-link">
-                    <span aria-hidden="true">◫</span><small>Insights</small>
-                </a>
-                <a href="/admin/" class="dock-link">
-                    <span aria-hidden="true">⚙</span><small>Manage</small>
-                </a>
-            </nav>
+            <nav class="spotlight-dock" aria-label="Mobile navigation">
+<div class="spotlight-beam" aria-hidden="true"></div>
+<a href="/expenses/" class="spotlight-tab" data-spotlight-tab="0" aria-label="Home"><span>⌂</span><small>Home</small></a>
+<a href="/expenses/#transactions" class="spotlight-tab" data-spotlight-tab="1" aria-label="Activity"><span>↔</span><small>Activity</small></a>
+<a href="/expenses/#analytics" class="spotlight-tab" data-spotlight-tab="2" aria-label="Insights"><span>▤</span><small>Insights</small></a>
+<a href="/admin/" class="spotlight-tab" data-spotlight-tab="3" aria-label="Manage"><span>⚙</span><small>Manage</small></a>
+<a href="/admin/expenses/expense/add/" class="spotlight-add" aria-label="Add expense">+</a>
+</nav>
         </div>
     </liquid-glass>
     <script src="{% static 'expenses/js/app.js' %}" defer></script>
