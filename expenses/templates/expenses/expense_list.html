@@ -24,22 +24,22 @@
     </section>
 
     <section class="dash-grid dash-metrics" aria-label="Expense summary">
-        <article glass class="dash-card metric-card metric-expense dash-reveal">
+        <article glass class="dash-card metric-card metric-expense">
             <div class="metric-top"><span>Total recorded expenses</span></div>
             <strong class="metric-value" data-total-expenses>₹—</strong>
             <span class="metric-note">Across the expense records available here</span>
         </article>
-        <article glass class="dash-card metric-card metric-month dash-reveal">
+        <article glass class="dash-card metric-card metric-month">
             <div class="metric-top"><span>This month</span><span class="metric-icon" aria-hidden="true">◷</span></div>
             <strong class="metric-value" data-month-expenses>₹—</strong>
             <span class="metric-note" data-month-label>Current month</span>
         </article>
-        <article glass class="dash-card metric-card metric-count dash-reveal">
+        <article glass class="dash-card metric-card metric-count">
             <div class="metric-top"><span>Transactions</span></div>
             <strong class="metric-value" data-record-count>{{ expenses|length }}</strong>
             <span class="metric-note">Recorded expense entries</span>
         </article>
-        <article glass class="dash-card metric-card metric-average dash-reveal">
+        <article glass class="dash-card metric-card metric-average">
             <div class="metric-top"><span>Average expense</span><span class="metric-icon" aria-hidden="true">∅</span></div>
             <strong class="metric-value" data-average-expense>₹—</strong>
             <span class="metric-note">Average per recorded entry</span>
@@ -47,7 +47,7 @@
     </section>
 
     <section class="dash-grid dash-main-grid" id="analytics">
-        <article class="dash-card dash-panel dash-reveal">
+        <article class="dash-card dash-panel">
             <div class="dash-panel-head">
                 <div>
                     <h2>Monthly expense activity</h2>
@@ -65,7 +65,7 @@
             <p class="chart-footnote">Only records loaded from your existing expense list are included. Months without entries show no spending.</p>
         </article>
 
-        <article glass class="dash-card dash-panel dash-reveal">
+        <article glass class="dash-card dash-panel">
             <div class="dash-panel-head">
                 <div>
                     <h2>Spending by category</h2>
@@ -83,7 +83,7 @@
         </article>
     </section>
 
-    <section glass class="dash-card dash-panel dash-transactions dash-reveal" id="transactions">
+    <section glass class="dash-card dash-panel dash-transactions" id="transactions">
         <div class="dash-panel-head">
             <div>
                 <h2>Recent transactions</h2>
@@ -123,7 +123,7 @@
         {% endif %}
     </section>
 
-    <section class="dash-card dash-panel dash-reveal">
+    <section class="dash-card dash-panel">
         <div class="dash-panel-head">
             <div>
                 <h2>Budget tracking</h2>
