@@ -32,7 +32,7 @@
     </style>
 </head>
 <body class="app-body">
-    <liquid-glass class="app-glass-scene" backdrop="{% static 'expenses/images/glass-backdrop.svg' %}" dim="0.08" reduce-motion>
+    <liquid-glass class="app-glass-scene" backdrop="aurora" colors="#6257d9 #2879bd #159b91 #8d5acb" dim="0.12">
         <div class="app-layout">
             <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
             <aside class="app-sidebar" id="appSidebar" glass>
@@ -63,7 +63,7 @@
 
             <div class="app-main">
                 <header class="app-topbar" glass>
-                    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-controls="appSidebar" aria-expanded="false">☰</button>
+                    <button glass class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-controls="appSidebar" aria-expanded="false">☰</button>
                     <div class="topbar-heading">{% block page_heading %}Overview{% endblock %}</div>
                     <div class="topbar-actions">{% block topbar_actions %}{% endblock %}</div>
                 </header>
@@ -74,14 +74,14 @@
                 </footer>
             </div>
 
-            <nav class="mobile-dock" aria-label="Mobile navigation">
+            <nav glass class="mobile-dock" aria-label="Mobile navigation">
                 <a href="/expenses/" class="dock-link{% if request.path == '/expenses/' %} active{% endif %}">
                     <span aria-hidden="true">⌂</span><small>Home</small>
                 </a>
                 <a href="/expenses/#transactions" class="dock-link">
                     <span aria-hidden="true">↔</span><small>Activity</small>
                 </a>
-                <a href="/admin/expenses/expense/add/" class="dock-add" aria-label="Add expense">＋</a>
+                <a glass href="/admin/expenses/expense/add/" class="dock-add" aria-label="Add expense">＋</a>
                 <a href="/expenses/#analytics" class="dock-link">
                     <span aria-hidden="true">◫</span><small>Insights</small>
                 </a>
