@@ -89,7 +89,12 @@
                 <h2>Recent transactions</h2>
                 <p><span data-visible-count>{{ expenses|length }} transactions</span>. Newest records first.</p>
             </div>
-            <input class="transaction-search" type="search" placeholder="Search expenses…" aria-label="Search expenses" data-transaction-search>
+            <div class="transaction-tools">
+                <input class="transaction-search" type="search" placeholder="Search expenses…" aria-label="Search expenses" data-transaction-search>
+                <select class="transaction-filter" aria-label="Filter by category" data-category-filter>
+                    <option value="">All categories</option>
+                </select>
+            </div>
         </div>
 
         {% if expenses %}
@@ -100,7 +105,7 @@
                 </thead>
                 <tbody>
                     {% for expense in expenses %}
-                    <tr data-transaction-row>
+                    <tr data-transaction-row data-category="{{ expense.category|escape }}">
                         <td>
                             <a class="transaction-name" href="/expenses/{{ expense.pk }}/">
                                 <span>{{ expense.title|default:expense.category }}{% if expense.note %}<small style="display:block;margin-top:4px;color:#8793a9;font-weight:400">{{ expense.note }}</small>{% endif %}</span>
