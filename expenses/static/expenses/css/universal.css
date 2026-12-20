@@ -947,3 +947,43 @@ textarea {
 @media (prefers-reduced-motion: reduce) {
     .sidebar-backdrop { transition: none; }
 }
+
+
+/* REAL LIQUID GLASS — SURFACES REGISTERED WITH THE WEBGL SCENE */
+[glass] {
+    --glass-tint: rgba(255, 255, 255, .035);
+    --glass-depth: 1.25;
+    --glass-dome: 1.18;
+    --glass-ior: 1.42;
+    --glass-chroma: .018;
+    --glass-frost: .035;
+    --glass-shadow: .9;
+    --glass-pull: 2px;
+    --glass-press: 1.035;
+}
+.dashboard-page .dash-card[glass] {
+    background: transparent !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+.dashboard-page .metric-expense[glass] { --glass-tint: rgba(255, 112, 145, .055); }
+.dashboard-page .metric-month[glass] { --glass-tint: rgba(91, 158, 255, .055); }
+.dashboard-page .metric-count[glass] { --glass-tint: rgba(68, 207, 174, .05); }
+.dashboard-page .metric-average[glass] { --glass-tint: rgba(232, 190, 104, .05); }
+.dashboard-page .dash-primary[glass],
+.dash-top-add[glass],
+.dock-add[glass] {
+    --glass-tint: rgba(142, 177, 255, .11);
+    background: transparent !important;
+    box-shadow: none !important;
+}
+.mobile-dock[glass] {
+    --glass-tint: rgba(30, 42, 66, .13);
+    background: transparent !important;
+    box-shadow: none !important;
+}
+.menu-toggle[glass] {
+    --glass-tint: rgba(255, 255, 255, .06);
+    background: transparent !important;
+}
