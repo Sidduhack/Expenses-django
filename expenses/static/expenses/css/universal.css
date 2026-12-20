@@ -1111,3 +1111,40 @@ textarea {
     border-right-color: rgba(166, 202, 245, .2) !important;
   }
 }
+
+
+/* FROSTED TOP HEADER — KEEP CONTENT SHARP, BLUR ONLY THE BACKDROP */
+.app-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  isolation: isolate;
+  background: rgba(8, 19, 37, .58) !important;
+  border-bottom: 1px solid rgba(174, 207, 244, .18) !important;
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, .16),
+    inset 0 1px 0 rgba(230, 242, 255, .07) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(125%) !important;
+  backdrop-filter: blur(20px) saturate(125%) !important;
+}
+.app-topbar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(105deg,
+    rgba(145, 188, 235, .055),
+    transparent 42%,
+    rgba(90, 143, 203, .035));
+}
+@media (max-width: 850px) {
+  .app-topbar {
+    background: rgba(7, 17, 34, .66) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(130%) !important;
+    backdrop-filter: blur(22px) saturate(130%) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-topbar { transition: none !important; }
+}
