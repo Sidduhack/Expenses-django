@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Overview · Expense Tracker{% endblock %}
+{% block title %}Overview | Expense Tracker{% endblock %}
 {% block page_heading %}Financial overview{% endblock %}
 
 {% block extra_css %}
@@ -15,9 +15,8 @@
 
 {% block content %}
 <div class="dashboard-page" data-dashboard>
-    <section class="dash-heading dash-reveal">
+    <section class="dash-heading">
         <div>
-            <span class="dash-eyebrow">YOUR FINANCIAL WORKSPACE</span>
             <h1>Your money, in focus.</h1>
             <p>A clear view of the expenses you've recorded.</p>
         </div>
@@ -26,7 +25,7 @@
 
     <section class="dash-grid dash-metrics" aria-label="Expense summary">
         <article glass class="dash-card metric-card metric-expense dash-reveal">
-            <div class="metric-top"><span>Total recorded expenses</span><span class="metric-icon" aria-hidden="true">↗</span></div>
+            <div class="metric-top"><span>Total recorded expenses</span></div>
             <strong class="metric-value" data-total-expenses>₹—</strong>
             <span class="metric-note">Across the expense records available here</span>
         </article>
@@ -36,7 +35,7 @@
             <span class="metric-note" data-month-label>Current month</span>
         </article>
         <article glass class="dash-card metric-card metric-count dash-reveal">
-            <div class="metric-top"><span>Transactions</span><span class="metric-icon" aria-hidden="true">↔</span></div>
+            <div class="metric-top"><span>Transactions</span></div>
             <strong class="metric-value" data-record-count>{{ expenses|length }}</strong>
             <span class="metric-note">Recorded expense entries</span>
         </article>
@@ -51,7 +50,6 @@
         <article class="dash-card dash-panel dash-reveal">
             <div class="dash-panel-head">
                 <div>
-                    <span class="dash-eyebrow">SPENDING TREND</span>
                     <h2>Monthly expense activity</h2>
                     <p>Recorded expenses across the latest six calendar months.</p>
                 </div>
@@ -70,7 +68,6 @@
         <article glass class="dash-card dash-panel dash-reveal">
             <div class="dash-panel-head">
                 <div>
-                    <span class="dash-eyebrow">WHERE IT GOES</span>
                     <h2>Spending by category</h2>
                     <p>Share of your recorded expenses.</p>
                 </div>
@@ -89,9 +86,8 @@
     <section glass class="dash-card dash-panel dash-transactions dash-reveal" id="transactions">
         <div class="dash-panel-head">
             <div>
-                <span class="dash-eyebrow">YOUR MONEY MOVEMENT</span>
                 <h2>Recent transactions</h2>
-                <p><span data-visible-count>{{ expenses|length }} transactions</span> · newest records first</p>
+                <p><span data-visible-count>{{ expenses|length }} transactions</span>. Newest records first.</p>
             </div>
             <input class="transaction-search" type="search" placeholder="Search expenses…" aria-label="Search expenses" data-transaction-search>
         </div>
@@ -107,7 +103,6 @@
                     <tr data-transaction-row>
                         <td>
                             <a class="transaction-name" href="/expenses/{{ expense.pk }}/">
-                                <span class="transaction-symbol" aria-hidden="true">↗</span>
                                 <span>{{ expense.title|default:expense.category }}{% if expense.note %}<small style="display:block;margin-top:4px;color:#8793a9;font-weight:400">{{ expense.note }}</small>{% endif %}</span>
                             </a>
                         </td>
@@ -131,7 +126,6 @@
     <section class="dash-card dash-panel dash-reveal">
         <div class="dash-panel-head">
             <div>
-                <span class="dash-eyebrow">PLANNING</span>
                 <h2>Budget tracking</h2>
                 <p>A budget summary will appear when budget records are available.</p>
             </div>
@@ -146,7 +140,6 @@
     </section>
 
     <footer class="dash-footer">
-        <span>PERSONAL FINANCE</span>
         <span>Figures are calculated from the expense records currently supplied by Django.</span>
     </footer>
 
