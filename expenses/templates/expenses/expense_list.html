@@ -1,86 +1,163 @@
 {% extends "base.html" %}
+{% load static %}
 
-{% block title %}Expenses · Expense Tracker{% endblock %}
+{% block title %}Overview · Expense Tracker{% endblock %}
+{% block page_heading %}Financial overview{% endblock %}
 
-{% block page_heading %}Expenses{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'expenses/css/dashboard.css' %}">
+{% endblock %}
+
+{% block topbar_actions %}
+<a class="dash-top-date" href="#transactions">Your activity</a>
+<a class="dash-top-add" href="/admin/expenses/expense/add/">＋ Add expense</a>
+{% endblock %}
 
 {% block content %}
-
-<section class="page-intro">
-    <div>
-        <span class="eyebrow">FINANCIAL OVERVIEW</span>
-        <h1>Your expenses</h1>
-        <p>Track and review your spending activity.</p>
-    </div>
-
-    <div class="record-count">
-        <span class="count-value">{{ expenses|length }}</span>
-        <span class="count-label">Records</span>
-    </div>
-</section>
-
-<section class="expense-panel glass-panel" glass>
-
-    <div class="panel-heading">
+<div class="dashboard-page" data-dashboard>
+    <section class="dash-heading dash-reveal">
         <div>
-            <h2>Recent transactions</h2>
-            <p>Your latest recorded expenses.</p>
+            <span class="dash-eyebrow">YOUR FINANCIAL WORKSPACE</span>
+            <h1>Your money, in focus.</h1>
+            <p>A clear view of the expenses you've recorded.</p>
         </div>
-    </div>
+        <a class="dash-primary" href="/admin/expenses/expense/add/"><span aria-hidden="true">＋</span> Add expense</a>
+    </section>
 
-    {% if expenses %}
-        <div class="expense-table-wrapper">
-            <table class="expense-table">
+    <section class="dash-grid dash-metrics" aria-label="Expense summary">
+        <article class="dash-card metric-card metric-expense dash-reveal">
+            <div class="metric-top"><span>Total recorded expenses</span><span class="metric-icon" aria-hidden="true">↗</span></div>
+            <strong class="metric-value" data-total-expenses>₹—</strong>
+            <span class="metric-note">Across the expense records available here</span>
+        </article>
+        <article class="dash-card metric-card metric-month dash-reveal">
+            <div class="metric-top"><span>This month</span><span class="metric-icon" aria-hidden="true">◷</span></div>
+            <strong class="metric-value" data-month-expenses>₹—</strong>
+            <span class="metric-note" data-month-label>Current month</span>
+        </article>
+        <article class="dash-card metric-card metric-count dash-reveal">
+            <div class="metric-top"><span>Transactions</span><span class="metric-icon" aria-hidden="true">↔</span></div>
+            <strong class="metric-value" data-record-count>{{ expenses|length }}</strong>
+            <span class="metric-note">Recorded expense entries</span>
+        </article>
+        <article class="dash-card metric-card metric-average dash-reveal">
+            <div class="metric-top"><span>Average expense</span><span class="metric-icon" aria-hidden="true">∅</span></div>
+            <strong class="metric-value" data-average-expense>₹—</strong>
+            <span class="metric-note">Average per recorded entry</span>
+        </article>
+    </section>
+
+    <section class="dash-grid dash-main-grid" id="analytics">
+        <article class="dash-card dash-panel dash-reveal">
+            <div class="dash-panel-head">
+                <div>
+                    <span class="dash-eyebrow">SPENDING TREND</span>
+                    <h2>Monthly expense activity</h2>
+                    <p>Recorded expenses across the latest six calendar months.</p>
+                </div>
+                <span class="dash-period">6 months</span>
+            </div>
+            <div class="spending-total">
+                <strong data-total-expenses>₹—</strong>
+                <span>All recorded expenses</span>
+            </div>
+            <div class="spending-bars" data-spending-chart role="img" aria-label="Monthly expense totals for the latest six months">
+                <div class="transaction-empty">Preparing chart…</div>
+            </div>
+            <p class="chart-footnote">Only records loaded from your existing expense list are included. Months without entries show no spending.</p>
+        </article>
+
+        <article class="dash-card dash-panel dash-reveal">
+            <div class="dash-panel-head">
+                <div>
+                    <span class="dash-eyebrow">WHERE IT GOES</span>
+                    <h2>Spending by category</h2>
+                    <p>Share of your recorded expenses.</p>
+                </div>
+            </div>
+            <div class="category-summary">
+                <div class="category-donut" data-category-donut role="img" aria-label="Expense distribution by category">
+                    <div class="donut-center"><strong data-category-total>₹—</strong><span>Recorded total</span></div>
+                </div>
+                <div class="category-legend" data-category-legend>
+                    <div class="transaction-empty">Preparing categories…</div>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section class="dash-card dash-panel dash-transactions dash-reveal" id="transactions">
+        <div class="dash-panel-head">
+            <div>
+                <span class="dash-eyebrow">YOUR MONEY MOVEMENT</span>
+                <h2>Recent transactions</h2>
+                <p><span data-visible-count>{{ expenses|length }} transactions</span> · newest records first</p>
+            </div>
+            <input class="transaction-search" type="search" placeholder="Search expenses…" aria-label="Search expenses" data-transaction-search>
+        </div>
+
+        {% if expenses %}
+        <div class="transaction-table-wrap">
+            <table class="transaction-table">
                 <thead>
-                    <tr glass>
-                        <th>DESCRIPTION</th>
-                        <th>CATEGORY</th>
-                        <th>DATE</th>
-                        <th class="amount-heading">AMOUNT</th>
-                    </tr>
+                    <tr><th>TRANSACTION</th><th>CATEGORY</th><th>DATE</th><th style="text-align:right">AMOUNT</th></tr>
                 </thead>
-
                 <tbody>
                     {% for expense in expenses %}
-                    <tr glass>
+                    <tr data-transaction-row>
                         <td>
-                            <a
-                                class="expense-title"
-                                href="/expenses/{{ expense.pk }}/"
-                            >
-                                {{ expense.title|default:expense.category }}
+                            <a class="transaction-name" href="/expenses/{{ expense.pk }}/">
+                                <span class="transaction-symbol" aria-hidden="true">↗</span>
+                                <span>{{ expense.title|default:expense.category }}{% if expense.note %}<small style="display:block;margin-top:4px;color:#8793a9;font-weight:400">{{ expense.note }}</small>{% endif %}</span>
                             </a>
-                            {% if expense.note %}
-                                <span class="expense-note">{{ expense.note }}</span>
-                            {% endif %}
                         </td>
-
-                        <td>
-                            <span class="category-chip">
-                                {{ expense.category }}
-                            </span>
-                        </td>
-
-                        <td class="expense-date">
-                            {{ expense.date|date:"d M Y" }}
-                        </td>
-
-                        <td class="expense-amount">
-                            ₹{{ expense.amount|floatformat:2 }}
-                        </td>
+                        <td><span class="transaction-category">{{ expense.category }}</span></td>
+                        <td class="transaction-date">{{ expense.date|date:"d M Y" }}</td>
+                        <td class="transaction-amount">− ₹{{ expense.amount|floatformat:2 }}</td>
                     </tr>
                     {% endfor %}
                 </tbody>
             </table>
         </div>
-    {% else %}
-        <div class="empty-state">
-            <div class="empty-icon">₹</div>
-            <h3>No expenses yet</h3>
-            <p>Your recorded expenses will appear here.</p>
+        {% else %}
+        <div class="transaction-empty">
+            <strong style="display:block;margin-bottom:7px;color:#e8edf7">No expenses recorded yet</strong>
+            Your expense entries will appear here after you add them.
+            <div style="margin-top:16px"><a class="dash-primary" href="/admin/expenses/expense/add/">＋ Add your first expense</a></div>
         </div>
-    {% endif %}
+        {% endif %}
+    </section>
 
-</section>
+    <section class="dash-card dash-panel dash-reveal">
+        <div class="dash-panel-head">
+            <div>
+                <span class="dash-eyebrow">PLANNING</span>
+                <h2>Budget tracking</h2>
+                <p>A budget summary will appear when budget records are available.</p>
+            </div>
+        </div>
+        <div class="budget-placeholder">
+            <span class="budget-placeholder-icon" aria-hidden="true">◷</span>
+            <div>
+                <strong>Budget data is not connected yet</strong>
+                <p>This dashboard is currently using your existing Expense records only. It does not invent budget limits, income or account balances.</p>
+            </div>
+        </div>
+    </section>
 
+    <footer class="dash-footer">
+        <span>PERSONAL FINANCE</span>
+        <span>Figures are calculated from the expense records currently supplied by Django.</span>
+    </footer>
+
+    <div class="dashboard-data" hidden aria-hidden="true">
+        {% for expense in expenses %}
+        <span data-expense-record data-amount="{{ expense.amount }}" data-date="{{ expense.date|date:'Y-m-d' }}" data-category="{{ expense.category }}"></span>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'expenses/js/dashboard.js' %}" defer></script>
 {% endblock %}
