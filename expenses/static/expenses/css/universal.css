@@ -1050,3 +1050,64 @@ textarea {
     transition: none !important;
   }
 }
+
+
+/* REFERENCE DIRECTION: MIDNIGHT BLUE LIQUID GLASS */
+:root {
+  --bg: #070d1b;
+  --surface: rgba(18, 34, 59, .34);
+  --surface-hover: rgba(32, 58, 91, .42);
+  --border: rgba(177, 207, 246, .17);
+  --accent: #83baff;
+  --accent-soft: rgba(83, 151, 232, .15);
+}
+.app-body {
+  background: #070d1b !important;
+}
+.app-glass-scene {
+  --glass-depth: 1.16;
+  --glass-dome: 1.12;
+  --glass-ior: 1.4;
+  --glass-chroma: .008;
+  --glass-frost: .055;
+  --glass-shadow: .72;
+  --glass-pull: 1px;
+}
+[glass] {
+  --glass-tint: rgba(75, 119, 181, .075);
+  --glass-depth: 1.16;
+  --glass-dome: 1.12;
+  --glass-ior: 1.4;
+  --glass-chroma: .008;
+  --glass-frost: .055;
+  --glass-shadow: .72;
+  --glass-pull: 1px;
+  --glass-press: 1.015;
+}
+.app-topbar[glass] { --glass-tint: rgba(22, 39, 66, .12); }
+.mobile-dock[glass] { --glass-tint: rgba(27, 51, 84, .20); }
+@media (max-width: 850px) {
+  .mobile-dock {
+    background: rgba(9, 20, 39, .76) !important;
+    border: 1px solid rgba(170, 204, 246, .22) !important;
+    box-shadow: 0 18px 42px rgba(0,0,0,.38), inset 0 1px 0 rgba(225,240,255,.12) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(130%) !important;
+    backdrop-filter: blur(22px) saturate(130%) !important;
+  }
+  .dock-add {
+    background: linear-gradient(145deg, rgba(139,190,250,.9), rgba(63,119,197,.92)) !important;
+    border: 1px solid rgba(222,239,255,.42) !important;
+    box-shadow: 0 6px 20px rgba(45,104,190,.22) !important;
+    color: #071426 !important;
+  }
+  .dock-link.active { color: #c6e1ff !important; }
+  .sidebar-backdrop.is-active {
+    background: rgba(2, 7, 17, .62) !important;
+    -webkit-backdrop-filter: blur(7px) saturate(115%) !important;
+    backdrop-filter: blur(7px) saturate(115%) !important;
+  }
+  .app-sidebar {
+    background: rgba(8, 17, 33, .94) !important;
+    border-right-color: rgba(166, 202, 245, .2) !important;
+  }
+}
