@@ -75,13 +75,18 @@
                 </footer>
             </div>
 
+            <div class="radial-backdrop" data-radial-close aria-hidden="true"></div>
             <nav class="spotlight-dock" aria-label="Mobile navigation">
 <div class="spotlight-beam" aria-hidden="true"></div>
 <a href="/expenses/" class="spotlight-tab" data-spotlight-tab="0" aria-label="Home"><span>⌂</span><small>Home</small></a>
 <a href="/expenses/#transactions" class="spotlight-tab" data-spotlight-tab="1" aria-label="Activity"><span>≋</span><small>Activity</small></a>
 <a href="/expenses/#analytics" class="spotlight-tab" data-spotlight-tab="2" aria-label="Insights"><span>▤</span><small>Insights</small></a>
 <a href="/admin/" class="spotlight-tab" data-spotlight-tab="3" aria-label="Manage"><span>⚙</span><small>Manage</small></a>
-<a href="/admin/expenses/expense/add/" class="spotlight-add" aria-label="Add expense">+</a>
+<button class="spotlight-add" type="button" aria-label="Open quick actions" aria-expanded="false" aria-controls="radialOrbit">+</button>
+<div class="radial-orbit" id="radialOrbit" aria-hidden="true">
+  <a class="radial-action radial-expense" href="/admin/expenses/expense/add/" tabindex="-1"><span aria-hidden="true">＋</span><small>Add Expense</small></a>
+  <button class="radial-action radial-budget" type="button" disabled tabindex="-1" aria-label="Add Budget coming later"><span aria-hidden="true">▤</span><small>Add Budget</small></button>
+</div>
 </nav>
         </div>
     </liquid-glass>
