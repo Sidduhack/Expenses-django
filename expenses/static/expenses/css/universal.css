@@ -987,3 +987,66 @@ textarea {
     --glass-tint: rgba(255, 255, 255, .06);
     background: transparent !important;
 }
+
+
+/* QUIET DARK GLASS — LOW-DISTRACTION MATERIAL */
+:root {
+  --accent: #aeb9c9;
+  --accent-soft: rgba(190, 202, 218, .075);
+}
+.app-body {
+  background: #0a0d12 !important;
+}
+.app-glass-scene {
+  --glass-depth: 1.08;
+  --glass-dome: 1.04;
+  --glass-ior: 1.36;
+  --glass-chroma: 0;
+  --glass-pull: 0;
+  --glass-shadow: .55;
+}
+[glass] {
+  --glass-tint: rgba(190, 201, 218, .025);
+  --glass-depth: 1.08;
+  --glass-dome: 1.04;
+  --glass-ior: 1.36;
+  --glass-chroma: 0;
+  --glass-frost: .08;
+  --glass-shadow: .55;
+  --glass-pull: 0;
+  --glass-press: 1.01;
+}
+.app-topbar[glass], .mobile-dock[glass] {
+  --glass-tint: rgba(18, 24, 34, .10);
+}
+@media (max-width: 850px) {
+  .mobile-dock {
+    background: rgba(16, 21, 30, .82) !important;
+    border-color: rgba(210, 220, 235, .13) !important;
+    box-shadow: 0 12px 34px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.07) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(105%) !important;
+    backdrop-filter: blur(14px) saturate(105%) !important;
+  }
+  .dock-add {
+    background: rgba(160, 176, 198, .18) !important;
+    border-color: rgba(220,230,245,.22) !important;
+    box-shadow: none !important;
+    color: #edf1f7 !important;
+  }
+  .sidebar-backdrop.is-active {
+    -webkit-backdrop-filter: blur(6px) !important;
+    backdrop-filter: blur(6px) !important;
+    background: rgba(3, 5, 9, .58) !important;
+  }
+  .app-sidebar {
+    background: rgba(14, 19, 28, .94) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    backdrop-filter: blur(14px) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-glass-scene, .app-glass-scene * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
