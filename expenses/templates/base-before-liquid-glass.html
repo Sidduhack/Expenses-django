@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Expense Tracker{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'expenses/css/universal.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body class="app-body">
+
+    <div class="app-layout">
+
+        <aside class="app-sidebar" id="appSidebar">
+            <a href="/expenses/" class="app-brand">
+                <span class="brand-mark">E</span>
+                <span class="brand-name">Expense Tracker</span>
+            </a>
+
+            <nav class="sidebar-navigation">
+                <span class="nav-label">WORKSPACE</span>
+
+                <a href="/expenses/" class="nav-link">
+                    <span class="nav-icon">⌂</span>
+                    <span>Overview</span>
+                </a>
+
+                <a href="/admin/" class="nav-link">
+                    <span class="nav-icon">⚙</span>
+                    <span>Administration</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <span class="sidebar-status"></span>
+                <span>Personal workspace</span>
+            </div>
+        </aside>
+
+        <div class="app-main">
+
+            <header class="app-topbar">
+                <button
+                    class="menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Toggle navigation"
+                    aria-controls="appSidebar"
+                    aria-expanded="false"
+                >
+                    ☰
+                </button>
+
+                <div class="topbar-heading">
+                    {% block page_heading %}Overview{% endblock %}
+                </div>
+
+                <div class="topbar-actions">
+                    {% block topbar_actions %}{% endblock %}
+                </div>
+            </header>
+
+            <main class="page-content">
+                {% block content %}{% endblock %}
+            </main>
+
+            <footer class="app-footer">
+                <span>Expense Tracker</span>
+                <span>Personal finance workspace</span>
+            </footer>
+
+        </div>
+    </div>
+
+    <script src="{% static 'expenses/js/app.js' %}" defer></script>
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

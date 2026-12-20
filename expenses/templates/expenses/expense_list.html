@@ -1,61 +1,86 @@
 {% extends "base.html" %}
 
-{% block title %}Transactions{% endblock %}
+{% block title %}Expenses · Expense Tracker{% endblock %}
+
+{% block page_heading %}Expenses{% endblock %}
 
 {% block content %}
 
-<section class="page-heading">
-    <p style="color: var(--purple); font-size: 10px; font-weight: 700; letter-spacing: 1.5px;">
-        YOUR MONEY MOVEMENT
-    </p>
-    <h1>Transactions</h1>
-    <p>View and manage your expense records.</p>
+<section class="page-intro">
+    <div>
+        <span class="eyebrow">FINANCIAL OVERVIEW</span>
+        <h1>Your expenses</h1>
+        <p>Track and review your spending activity.</p>
+    </div>
+
+    <div class="record-count">
+        <span class="count-value">{{ expenses|length }}</span>
+        <span class="count-label">Records</span>
+    </div>
 </section>
 
-<section glass class="glass-card">
-    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px;">
-        <h2 style="margin: 0;">All expenses</h2>
-        <span style="color: var(--muted); font-size: 11px;">
-            {{ expenses|length }} records
-        </span>
+<section class="expense-panel glass-panel" glass>
+
+    <div class="panel-heading">
+        <div>
+            <h2>Recent transactions</h2>
+            <p>Your latest recorded expenses.</p>
+        </div>
     </div>
 
-    <div glass class="table-wrapper">
-        <table>
-            <thead>
-                <tr>
-                    <th>TITLE</th>
-                    <th>CATEGORY</th>
-                    <th>DATE</th>
-                    <th>AMOUNT</th>
-                    <th>ACTION</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for e in expenses %}
-                <tr>
-                    <td>{{ e.title|default:e.category }}</td>
-                    <td>{{ e.category }}</td>
-                    <td>{{ e.date|date:"d M Y" }}</td>
-                    <td style="color: var(--orange); font-weight: 700;">
-                        ₹{{ e.amount }}
-                    </td>
-                    <td>
-                        <a class="glass-button" href="/expenses/{{ e.pk }}/">
-                            View details ↗
-                        </a>
-                    </td>
-                </tr>
-                {% empty %}
-                <tr>
-                    <td colspan="5" style="text-align: center; padding: 35px; color: var(--muted);">
-                        No expenses found.
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
+    {% if expenses %}
+        <div class="expense-table-wrapper">
+            <table class="expense-table">
+                <thead>
+                    <tr glass>
+                        <th>DESCRIPTION</th>
+                        <th>CATEGORY</th>
+                        <th>DATE</th>
+                        <th class="amount-heading">AMOUNT</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for expense in expenses %}
+                    <tr glass>
+                        <td>
+                            <a
+                                class="expense-title"
+                                href="/expenses/{{ expense.pk }}/"
+                            >
+                                {{ expense.title|default:expense.category }}
+                            </a>
+                            {% if expense.note %}
+                                <span class="expense-note">{{ expense.note }}</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <span class="category-chip">
+                                {{ expense.category }}
+                            </span>
+                        </td>
+
+                        <td class="expense-date">
+                            {{ expense.date|date:"d M Y" }}
+                        </td>
+
+                        <td class="expense-amount">
+                            ₹{{ expense.amount|floatformat:2 }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">₹</div>
+            <h3>No expenses yet</h3>
+            <p>Your recorded expenses will appear here.</p>
+        </div>
+    {% endif %}
+
 </section>
 
 {% endblock %}

@@ -5,7 +5,6 @@
 
 {% block extrahead %}
 {{ block.super }}
-<script type="module" src="https://cdn.jsdelivr.net/gh/MuhammadaliMS/liquid-glass@1/dist/liquid-glass.js"></script>
 {% endblock %}
 
 {% block extrastyle %}
@@ -18,11 +17,6 @@
 {% block content_title %}{% endblock %}
 
 {% block content %}
-<liquid-glass
-    class="moneta-scene"
-    backdrop="aurora"
-    dim=".25"
->
     <div class="moneta-dashboard">
 
         <section glass class="moneta-hero">
@@ -63,7 +57,7 @@
         </div>
 
     </div>
-</liquid-glass>
+
 {% endblock %}
 
 {% block sidebar %}{% endblock %}

@@ -4,69 +4,95 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0c0f17">
 
     <title>{% block title %}Expense Tracker{% endblock %}</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'expenses/css/universal.css' %}">
 
-    <link rel="stylesheet"
-          href="{% static 'expenses/css/universal.css' %}">
+    <script
+        type="module"
+        src="https://cdn.jsdelivr.net/gh/MuhammadaliMS/liquid-glass@1/dist/liquid-glass.js">
+    </script>
 
-    <script type="module"
-            src="https://cdn.jsdelivr.net/gh/MuhammadaliMS/liquid-glass@1/dist/liquid-glass.js"></script>
-
-    
-
-    {% block extra_head %}{% endblock %}
+    {% block extra_css %}{% endblock %}
 </head>
 
-<body class="frontend">
-    <liquid-glass class="frontend-scene" backdrop="{% static 'admin/moneta-glass-backdrop.svg' %}" dim=".25">
-    <div class="app-shell">
-        <aside glass class="sidebar">
-            <a class="brand" href="/expenses/">
-                <span class="brand-mark"><i></i><i></i><i></i></span>
-                Expense Tracker
-            </a>
+<body class="app-body">
 
-            <p class="nav-caption">WORKSPACE</p>
-            <nav>
-                <a glass class="nav-link" href="/expenses/">▦ <span>Dashboard</span></a>
-                <a glass class="nav-link" href="/expenses/">↔ <span>Transactions</span></a>
-                <a glass class="nav-link" href="/admin/">⚙ <span>Admin</span></a>
-            </nav>
+    <liquid-glass
+        class="app-glass-scene"
+        backdrop="{% static 'expenses/images/glass-backdrop.svg' %}"
+        dim="0.08"
+        reduce-motion
+    >
 
-            <div class="sidebar-bottom">
-                <p class="nav-caption">PERSONAL FINANCE</p>
-                <p style="padding: 0 11px; color: var(--muted); font-size: 11px; line-height: 1.7;">
-                    Your money, in focus. Make every rupee count.
-                </p>
+        <div class="app-layout">
+
+            <aside class="app-sidebar" id="appSidebar" glass>
+                <a href="/expenses/" class="app-brand">
+                    <span class="brand-mark">E</span>
+                    <span class="brand-name">Expense Tracker</span>
+                </a>
+
+                <nav class="sidebar-navigation">
+                    <span class="nav-label">WORKSPACE</span>
+
+                    <a href="/expenses/" class="nav-link">
+                        <span class="nav-icon">⌂</span>
+                        <span>Overview</span>
+                    </a>
+
+                    <a href="/admin/" class="nav-link">
+                        <span class="nav-icon">⚙</span>
+                        <span>Administration</span>
+                    </a>
+                </nav>
+
+                <div class="sidebar-bottom">
+                    <span class="sidebar-status"></span>
+                    <span>Personal workspace</span>
+                </div>
+            </aside>
+
+            <div class="app-main">
+
+                <header class="app-topbar" glass>
+                    <button
+                        class="menu-toggle"
+                        id="menuToggle"
+                        type="button"
+                        aria-label="Toggle navigation"
+                        aria-controls="appSidebar"
+                        aria-expanded="false"
+                    >
+                        ☰
+                    </button>
+
+                    <div class="topbar-heading">
+                        {% block page_heading %}Overview{% endblock %}
+                    </div>
+
+                    <div class="topbar-actions">
+                        {% block topbar_actions %}{% endblock %}
+                    </div>
+                </header>
+
+                <main class="page-content">
+                    {% block content %}{% endblock %}
+                </main>
+
+                <footer class="app-footer">
+                    <span>Expense Tracker</span>
+                    <span>Personal finance workspace</span>
+                </footer>
+
             </div>
-        </aside>
-
-        <div class="main-content">
-            <header glass class="topbar">
-                <div class="breadcrumb">Workspace <span>/</span> <strong>Expense Tracker</strong></div>
-                <a class="glass-button" href="/admin/">Admin panel ↗</a>
-            </header>
-
-            <main class="page-content">
-                {% block content %}
-                {% endblock %}
-            </main>
-
-            <footer glass class="footer">
-                <span>PERSONAL FINANCE</span>
-                <span>Personal Expense Tracker</span>
-                <span>Make every rupee count.</span>
-            </footer>
         </div>
-    </div>
+
     </liquid-glass>
 
-    {% block extra_scripts %}{% endblock %}
+    <script src="{% static 'expenses/js/app.js' %}" defer></script>
+    {% block extra_js %}{% endblock %}
+
 </body>
 </html>

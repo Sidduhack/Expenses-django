@@ -5,6 +5,16 @@
 
 {% block title %}{{ title }} · Administration{% endblock %}
 
+{% block extrahead %}
+{{ block.super }}
+<script type="module" src="https://cdn.jsdelivr.net/gh/MuhammadaliMS/liquid-glass@1/dist/liquid-glass.js"></script>
+{% endblock %}
+
+{% block header %}
+<liquid-glass class="moneta-scene" backdrop="aurora" dim=".25">
+    {{ block.super }}
+{% endblock %}
+
 {% block branding %}
 <h1 id="site-name">
     <a href="{% url 'admin:index' %}" class="moneta-brand">
@@ -33,9 +43,36 @@
 
 {% block extrastyle %}
 {{ block.super }}
-<link rel="stylesheet"
-      href="{% static 'expenses/css/universal.css' %}">
-
+<link rel="stylesheet" href="{% static 'expenses/css/universal.css' %}">
 {% endblock %}
 
-{% block extrabody %}{{ block.super }}{% endblock %}
+{% block extrabody %}
+{{ block.super }}
+<script>
+customElements.whenDefined("liquid-glass").then(() => {
+    const scene = document.querySelector(".moneta-scene");
+
+    if (!scene) return;
+
+    const selectors = [
+        "#header",
+        '#container > nav[aria-label="Breadcrumbs"]',
+        "#nav-sidebar"
+    ];
+
+    selectors.forEach(selector => {
+        const element = scene.querySelector(selector);
+        if (element) element.setAttribute("glass", "");
+    });
+
+    // Dashboard already has its own hero and application glass panes.
+    if (!scene.querySelector(".moneta-dashboard")) {
+        const content = scene.querySelector("#content");
+        if (content) content.setAttribute("glass", "");
+    }
+});
+</script>
+{% if not is_popup %}
+</liquid-glass>
+{% endif %}
+{% endblock %}
